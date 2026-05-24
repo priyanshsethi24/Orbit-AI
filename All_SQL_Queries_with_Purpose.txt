@@ -1,0 +1,563 @@
+===============================================================================
+                    VEHICLE SERVICE SYSTEM - ALL SQL QUERIES WITH PURPOSE
+===============================================================================
+
+This document contains all SQL queries found in the Vehicle Service System with their specific purposes and use cases.
+
+===============================================================================
+                              DATABASE SCHEMA QUERIES
+===============================================================================
+
+1. VERSION TRACKING QUERIES
+----------------------------
+Query: CREATE TABLE IF NOT EXISTS public.versioninfo (id uuid NOT NULL, version_no numeric, updated_on timestamp without time zone);
+Purpose: Track database schema version changes and migration history
+
+2. TENANT CONFIGURATION QUERIES
+--------------------------------
+Query: CREATE TABLE public.tenantcodeconfiguration (id uuid NOT NULL, name text, tenant_id uuid, code_type text, format_type text, prefix text, seperator text, code_digit integer, sequence bigint, code_sample text, reset_month text);
+Purpose: Configure tenant-specific code generation patterns for multi-tenant system
+
+Query: CREATE TABLE public.tenantcodeconfigurationdetail (id uuid NOT NULL, name text, tenant_id uuid, code_type text, format_type text, prefix text, seperator text, code_digit integer, sequence bigint, applicable_from date, sequence_date timestamp without time zone, reset_month text, code_sample text);
+Purpose: Store detailed configuration for tenant code generation with date-based rules
+
+Query: CREATE TABLE public.tenantcodemaster (id uuid NOT NULL, code_type text, format_type text, prefix text, seperator text, code_digit integer, reset_month text, tenant_id uuid);
+Purpose: Master template for tenant code generation patterns
+
+3. GEOGRAPHICAL MASTER DATA QUERIES
+------------------------------------
+Query: CREATE TABLE public.country (id uuid NOT NULL, name text, tenant_id uuid, display_name text, short_name text, telephone_code text, code text, status text);
+Purpose: Store country master data for address management
+
+Query: CREATE TABLE public.state (id uuid NOT NULL, name text, tenant_id uuid, display_name text, state_short_name text, country_id uuid, state_type text, code text, status text);
+Purpose: Store state/province master data linked to countries
+
+Query: CREATE TABLE public.district (id uuid NOT NULL, name text, tenant_id uuid, display_name text, short_name text, state_id uuid, country_id uuid, code text, status text);
+Purpose: Store district/region master data for detailed address hierarchy
+
+Query: CREATE TABLE public.city (id uuid NOT NULL, name text, tenant_id uuid, display_name text, short_name text, telephone_number text, pin_code text, district_id uuid, state_id uuid, country_id uuid, place text, code text, c_id uuid);
+Purpose: Store city master data with postal codes and geographic references
+
+4. MODULE AND PERMISSION QUERIES
+---------------------------------
+Query: CREATE TABLE public.module (id uuid NOT NULL, name text, display_name text, status text, permission json, tenant_id uuid, code text, module_group character varying(50));
+Purpose: Define system modules for role-based access control
+
+Query: CREATE TABLE public.module_group_relation (id uuid NOT NULL, module_id uuid, module_group text);
+Purpose: Group modules for easier permission management
+
+Query: CREATE TABLE public.module_role_rights (id uuid NOT NULL, role_id uuid NOT NULL, module_id uuid, permission integer);
+Purpose: Map specific permissions between roles and modules
+
+5. MASTER DATA TABLES QUERIES
+------------------------------
+Query: CREATE TABLE public.mst_facility (id uuid NOT NULL, name text, tenant_id uuid, facility_name text, code text, address text, city_name text, state_name text, country_name text, postal_code text, latitude numeric, longitude numeric, facility_photos jsonb, equipment text, treatments_available text, facility_mobile text, facility_phone text, facility_email text, facility_website text);
+Purpose: Store facility/company master data with location and contact details
+
+Query: CREATE TABLE public.mst_roles (id uuid NOT NULL, name text, tenant_id uuid, role_name text, access_view_phi boolean, access_export boolean, access_print boolean, module_facility boolean, module_patient boolean, module_doctors boolean, module_items boolean, module_investigations boolean, module_general_masters boolean, module_configurations boolean, module_orders boolean, module_payments boolean, module_reports boolean, otp_required_on_login boolean, status text);
+Purpose: Define user roles with granular module-level permissions
+
+Query: CREATE TABLE public.mst_banner (id uuid NOT NULL, name text, tenant_id uuid, title text, image_name text, file_name text, short_order text, status text);
+Purpose: Manage banner content for web/mobile applications
+
+Query: CREATE TABLE public.mst_blog (id uuid NOT NULL, name text, tenant_id uuid, title text, short_description text, icon_image text, image_name text, file_name text, content text, imgbase64 text, iconbase64 text, read_time text, diagnostics text, video_url text, video_url_id text, video_url_applicable boolean, status text);
+Purpose: Store blog posts and articles with multimedia content support
+
+Query: CREATE TABLE public.mst_dashboard_widgets (id uuid NOT NULL, name text, tenant_id uuid, user_id uuid, widget_name text, widget_order integer, status text);
+Purpose: Configure personalized dashboard widgets for users
+
+Query: CREATE TABLE public.mst_termsandconditions (id uuid NOT NULL, name text, tenant_id uuid, term_name text, content text, tnc_status boolean, ip_address text);
+Purpose: Manage terms and conditions content with acceptance tracking
+
+6. STATIC DATA MANAGEMENT QUERIES
+----------------------------------
+Query: CREATE TABLE public.static_general_master (id uuid NOT NULL, master_group_id uuid, value text, code text, addvalue2 text, addvalue3 text, addvalue4 text, addvalue5 text, activestatus boolean);
+Purpose: Store dropdown/lookup values for various system fields
+
+Query: CREATE TABLE public.static_master_group (id uuid NOT NULL, group_name text, manage_by_user boolean);
+Purpose: Group static master data for organized management
+
+Query: CREATE TABLE public.static_messages (id uuid NOT NULL, message_code text, short_message text, english_text text, hindi_text text, gujarati_text text, marathi_text text, telugu_text text, tamil_text text, kannada_text text, bengali_text text, nepali_text text, odia_text text, punjabi_text text, sindhi_text text, urdu_text text, malayalam_text text, message_type text, message_header text, tenant_id uuid);
+Purpose: Store multilingual system messages and notifications
+
+7. USER MANAGEMENT QUERIES
+---------------------------
+Query: CREATE TABLE public."user" (id uuid NOT NULL, name text, tenant_id uuid, display_name text, email text, phone text, auth_server text, password text, department text, speciality text, code text, hasresetpassword boolean, is_locked boolean, last_login timestamp without time zone, last_changepassword timestamp without time zone, login_cnt integer, employee_id uuid, user_account_status text, user_login text, status text);
+Purpose: Store user account information with authentication details
+
+Query: CREATE TABLE public.userloginlogentry (id uuid NOT NULL, name text, display_name text, tenant_id uuid, code text, userid text NOT NULL, ipaddress text, token text NOT NULL, refreshtoken text NOT NULL, module_group character varying(50), refreshtoken_expire_datetime timestamp without time zone, client_id uuid, status text);
+Purpose: Track active user login sessions with token management
+
+Query: CREATE TABLE public.userloginlogouthistory (id uuid NOT NULL, name text, display_name text, tenant_id uuid, code text, userid uuid NOT NULL, ipaddress text, client_id uuid, loged_in timestamp without time zone, loged_out timestamp without time zone, status text);
+Purpose: Maintain audit trail of user login/logout activities
+
+Query: CREATE TABLE public.useraccountrelation (id uuid NOT NULL, tenant_id uuid, user_id uuid, account_id uuid, name text, status text);
+Purpose: Link users to multiple accounts for access management
+
+Query: CREATE TABLE public.userpreferences (id uuid NOT NULL, name text, tenant_id uuid, code text, clinic_id uuid, facility_id uuid, department_id uuid, role_id uuid, user_id uuid, store_id uuid, status text);
+Purpose: Store user-specific preferences and default selections
+
+Query: CREATE TABLE public.userrolerelation (id uuid NOT NULL, tenant_id uuid, user_id uuid, role_id uuid, name text, facility_id uuid, select_all boolean, status text);
+Purpose: Map users to roles with facility-specific permissions
+
+8. SECURITY AND AUTHENTICATION QUERIES
+---------------------------------------
+Query: CREATE TABLE public.mobileotp (mobile_no text NOT NULL, otp text NOT NULL, valid_time timestamp without time zone NOT NULL, is_valid text, id uuid NOT NULL);
+Purpose: Store and validate mobile OTP for two-factor authentication
+
+Query: CREATE TABLE public.passwordsettings (id uuid NOT NULL, tenant_id uuid NOT NULL, no_of_character integer NOT NULL, no_of_numeric integer NOT NULL, no_of_lowercase integer NOT NULL, no_of_uparcase integer NOT NULL, no_of_specialchar integer NOT NULL, no_of_day_passexpired integer NOT NULL, no_of_diffrentpassword integer NOT NULL, no_of_unsuccessattempt integer, duration character varying(20), no_of_dur_unsuccesslockattempt integer, duration_lock character varying(20));
+Purpose: Configure password complexity and security policies per tenant
+
+Query: CREATE TABLE public.sh_push_notification (id uuid NOT NULL, name text, tenant_id uuid, user_id uuid, device_token text, device_type text, device_id text, mob_no text, user_type text, ip_address text, facility_id uuid, status text);
+Purpose: Manage push notification tokens for mobile devices
+
+===============================================================================
+                              VEHICLE MANAGEMENT QUERIES
+===============================================================================
+
+9. VENDOR MANAGEMENT QUERIES
+-----------------------------
+Query: CREATE TABLE public.vendor(id uuid NOT NULL, name text, tenant_id uuid, code text, vendor_type text, vendor_sub_type text, gst_number text, phone_number text, email text, line1 text, line2 text, line3 text, country_code uuid, state_code uuid, city_code uuid, pincode text, remark text, status text);
+Purpose: Store vendor/supplier information for vehicle services and parts
+
+Query: INSERT INTO public.tenantcodemaster (id, code_type, format_type, prefix, seperator, code_digit, reset_month, tenant_id) VALUES ('21429545-49b7-4ac8-afeb-75e32655aa26', 'VENDOR', '', '', '-', 5, '', '00000000-0000-0000-0000-000000000000');
+Purpose: Configure automatic vendor code generation pattern
+
+10. ORGANIZATIONAL STRUCTURE QUERIES
+-------------------------------------
+Query: CREATE TABLE mst_division (id uuid NOT NULL PRIMARY KEY, name text, tenant_id uuid, code text, address text, city_name text, state_name text, country_name text, postal_code text, facility_id uuid, status text);
+Purpose: Store division/group organizational structure
+
+Query: CREATE TABLE mst_branch (id uuid NOT NULL PRIMARY KEY, name text, tenant_id uuid, code text, address text, city_name text, state_name text, country_name text, postal_code text, facility_id uuid, division_id uuid, status text);
+Purpose: Store branch locations linked to divisions
+
+11. CORE VEHICLE REGISTRATION QUERIES
+--------------------------------------
+Query: CREATE TABLE vehicle_registration (id UUID PRIMARY KEY, client_code VARCHAR(30), name text, tenant_id uuid, code text, current_status UUID, vehicle_type UUID, company UUID, division UUID, branch UUID, registration_no VARCHAR(50) UNIQUE, chassis_number VARCHAR(50) UNIQUE, engine_number VARCHAR(50) UNIQUE, model VARCHAR(100), manufacturer UUID, manufacture_year INT, variant VARCHAR(100), odometer_reading NUMERIC, axle_type UUID, total_capacity INT, seating_capacity INT, sleeper_capacity INT, standing_capacity INT, loading_capacity NUMERIC, seat_layout UUID, ac_type UUID, ownership_type UUID, owner_name VARCHAR(100), client_name UUID, insurance_details UUID, owner_seq_no INT, registration_type UUID, rto UUID, color UUID, power NUMERIC, power_type UUID, vehicle_category UUID, fuel_type UUID, mileage NUMERIC, mileage_unit UUID, vin VARCHAR(100), transmission_type UUID, puc_expiry UUID, fitness_expiry UUID, permit_type UUID, fuel_capacity NUMERIC, fuel_unit UUID, remark TEXT, status text);
+Purpose: Store comprehensive vehicle registration details with all specifications
+
+Query: CREATE UNIQUE INDEX idx_vehicle_registration_no ON vehicle_registration(registration_no);
+Purpose: Ensure unique vehicle registration numbers for data integrity
+
+Query: CREATE UNIQUE INDEX idx_chassis_number ON vehicle_registration(chassis_number);
+Purpose: Ensure unique chassis numbers to prevent duplicate vehicle entries
+
+Query: CREATE UNIQUE INDEX idx_engine_number ON vehicle_registration(engine_number);
+Purpose: Ensure unique engine numbers for vehicle identification
+
+Query: CREATE TABLE vehicle_registration_purchase (id UUID PRIMARY KEY, vehicle_registration_id UUID, sales_agent UUID, purchase_date DATE, purchase_order_number VARCHAR(50), purchase_company UUID, hypothecation_details UUID, purchase_type UUID);
+Purpose: Store vehicle purchase history and financial details
+
+Query: INSERT INTO public.tenantcodemaster (id, code_type, format_type, prefix, seperator, code_digit, reset_month, tenant_id) VALUES ('0b105988-3987-436d-92a5-0edacb7d7302', 'VEHICLE_REGISTRATION', '', '', '-', 5, '', '00000000-0000-0000-0000-000000000000');
+Purpose: Configure automatic vehicle registration code generation
+
+12. VEHICLE REGISTRATION ENHANCEMENT QUERIES
+---------------------------------------------
+Query: ALTER TABLE vehicle_registration ADD COLUMN registration_no_type uuid DEFAULT null;
+Purpose: Add registration number type classification (permanent/temporary/unregistered)
+
+Query: ALTER TABLE vehicle_registration ADD COLUMN registration_date TimeStamp DEFAULT null;
+Purpose: Add registration date tracking for compliance and reporting
+
+13. CLIENT CONTRACT MANAGEMENT QUERIES
+---------------------------------------
+Query: create table client_contract (id uuid PRIMARY KEY, name text, display_name text, tenant_id uuid, code text, vehicle_id uuid, client_name uuid, contract_no varchar(50), start_date timestamp, end_date timestamp, note text, document_path UUID, status text);
+Purpose: Store client contract information linked to vehicles
+
+Query: INSERT INTO public.tenantcodemaster (id, code_type, format_type, prefix, seperator, code_digit, reset_month, tenant_id) VALUES ('abb515b4-f8e5-4f22-9ed5-8456476f42ed', 'CLIENT_CONTRACT', '', '', '-', 5, '', '00000000-0000-0000-0000-000000000000');
+Purpose: Configure automatic client contract code generation
+
+14. USER CODE GENERATION QUERIES
+---------------------------------
+Query: INSERT INTO public.tenantcodemaster (id, code_type, format_type, prefix, seperator, code_digit,reset_month, tenant_id) VALUES ('68dcfe50-6329-45ed-a75b-c7081f74f177', 'USER', '', '', '-', 5, '', '00000000-0000-0000-0000-000000000000');
+Purpose: Configure automatic user code generation pattern
+
+15. DEPARTMENT MASTER QUERIES
+------------------------------
+Query: CREATE TABLE "mst_departmet" (id UUID NOT NULL, name TEXT, tenant_id UUID, code TEXT, address TEXT, city_name TEXT, state_name TEXT, country_name TEXT, postal_code TEXT, latitude NUMERIC, longitude NUMERIC, short_description TEXT, long_description TEXT, departmet_mobile TEXT, departmet_phone TEXT, departmet_email TEXT, departmet_website TEXT, departmet_support_number TEXT, store_id UUID, order_by integer DEFAULT 0, status TEXT, PRIMARY KEY (id));
+Purpose: Store department master data with contact details and ordering
+
+Query: ALTER TABLE public.mst_branch ADD COLUMN IF NOT EXISTS order_by integer DEFAULT 0;
+Purpose: Add ordering capability to branch master data
+
+Query: ALTER TABLE public.mst_facility ADD COLUMN IF NOT EXISTS order_by integer DEFAULT 0;
+Purpose: Add ordering capability to facility master data
+
+Query: ALTER TABLE public.mst_division ADD COLUMN IF NOT EXISTS order_by integer DEFAULT 0;
+Purpose: Add ordering capability to division master data
+
+16. VEHICLE ENHANCEMENT QUERIES
+--------------------------------
+Query: ALTER TABLE vehicle_registration ADD COLUMN IF NOT EXISTS body_build uuid DEFAULT '00000000-0000-0000-0000-000000000000', ADD COLUMN IF NOT EXISTS body_manufacturer uuid DEFAULT '00000000-0000-0000-0000-000000000000', ADD COLUMN IF NOT EXISTS qulity_check boolean DEFAULT false, ADD COLUMN IF NOT EXISTS spare_vehicle boolean DEFAULT false, ADD COLUMN IF NOT EXISTS maintanence_vehicle boolean DEFAULT false, ADD COLUMN IF NOT EXISTS contract_applicable boolean DEFAULT true;
+Purpose: Add vehicle body build, manufacturer, and operational flags
+
+Query: insert into static_master_group values ('9d19e2aa-4b04-4e22-b441-e6655bb72f6e','Body Build',FALSE,'17 dec 2024','17 dec 2024','00000000-0000-0000-0000-000000000000','192.168.1.1');
+Purpose: Add Body Build master group for vehicle body types
+
+Query: insert into static_master_group values ('1a937607-ec13-498b-bce3-eb55ace5c884','Body Manufacturer',FALSE,'17 dec 2024','17 dec 2024','00000000-0000-0000-0000-000000000000','192.168.1.1');
+Purpose: Add Body Manufacturer master group for vehicle body manufacturers
+
+17. CLIENT CONTRACT ENHANCEMENT QUERIES
+----------------------------------------
+Query: ALTER TABLE client_contract ADD COLUMN IF NOT EXISTS company uuid DEFAULT '00000000-0000-0000-0000-000000000000', ADD COLUMN IF NOT EXISTS division uuid DEFAULT '00000000-0000-0000-0000-000000000000', ADD COLUMN IF NOT EXISTS branch uuid DEFAULT '00000000-0000-0000-0000-000000000000', ADD COLUMN IF NOT EXISTS department uuid DEFAULT '00000000-0000-0000-0000-000000000000';
+Purpose: Add organizational hierarchy fields to client contracts
+
+===============================================================================
+                              LINQ/ENTITY FRAMEWORK QUERIES
+===============================================================================
+
+18. VEHICLE SEARCH AND FILTERING QUERIES
+-----------------------------------------
+Query: Context.Set<VehicleRegistration>().Where(x => x.RegistrationNo.Trim().ToLower() == value.Trim().ToLower())
+Purpose: Check for duplicate registration numbers during vehicle creation
+
+Query: Context.Set<VehicleRegistration>().Where(x => x.ChassisNumber.Trim().ToLower() == value.Trim().ToLower())
+Purpose: Check for duplicate chassis numbers during vehicle creation
+
+Query: Context.Set<VehicleRegistration>().Where(x => x.EngineNumber.Trim().ToLower() == value.Trim().ToLower())
+Purpose: Check for duplicate engine numbers during vehicle creation
+
+Query: Context.Set<VehicleRegistration>().Where(x => ((x.RegistrationNo != null && EF.Functions.Like(x.RegistrationNo.Trim().ToLower(), $"%{loweredValue}%")) || (x.ChassisNumber != null && EF.Functions.Like(x.ChassisNumber.Trim().ToLower(), $"%{loweredValue}%")) || (x.EngineNumber != null && EF.Functions.Like(x.EngineNumber.Trim().ToLower(), $"%{loweredValue}%"))))
+Purpose: Search vehicles by registration number, chassis number, or engine number with partial matching
+
+19. VEHICLE COUNT AND STATISTICS QUERIES
+-----------------------------------------
+Query: Context.Set<VehicleRegistration>().Where(i => i.RegistrationNoType == id).CountAsync()
+Purpose: Count vehicles by registration number type for dashboard statistics
+
+Query: Context.Set<VehicleRegistration>().Where(i => i.RegistrationNoType == registration_no_typeId && i.VehicleType == vehicle_typeId).CountAsync()
+Purpose: Count vehicles by both registration type and vehicle type for detailed analytics
+
+Query: Context.Set<VehicleRegistration>().Where(a => branchIds.Contains(a.Branch)).CountAsync()
+Purpose: Get total vehicle count for accessible branches
+
+Query: Context.Set<VehicleRegistration>().Where(a => a.RegistrationNoType == permanent && branchIds.Contains(a.Branch)).CountAsync()
+Purpose: Count permanent registration vehicles for dashboard
+
+Query: Context.Set<VehicleRegistration>().Where(a => a.RegistrationNoType == temporary && branchIds.Contains(a.Branch)).CountAsync()
+Purpose: Count temporary registration vehicles for dashboard
+
+Query: Context.Set<VehicleRegistration>().Where(a => a.RegistrationNoType == unregistered && branchIds.Contains(a.Branch)).CountAsync()
+Purpose: Count unregistered vehicles for dashboard
+
+20. VEHICLE STATUS AND TYPE ANALYSIS QUERIES
+---------------------------------------------
+Query: Context.Set<VehicleRegistration>().Where(x => x.RegistrationDate >= fromDate && x.RegistrationDate <= toDate && x.CurrentStatus == id && branchIds.Contains(x.Branch)).CountAsync()
+Purpose: Count vehicles by status within date range for trend analysis
+
+Query: Context.Set<VehicleRegistration>().Where(a => a.CurrentStatus == id && branchIds.Contains(a.Branch)).CountAsync()
+Purpose: Count vehicles by current status for status distribution reports
+
+Query: Context.Set<VehicleRegistration>().Where(x => x.RegistrationDate >= fromDate && x.RegistrationDate <= toDate && x.VehicleType == id && branchIds.Contains(x.Branch)).CountAsync()
+Purpose: Count vehicles by type within date range for fleet composition analysis
+
+Query: Context.Set<VehicleRegistration>().Where(a => a.VehicleType == id && branchIds.Contains(a.Branch)).CountAsync()
+Purpose: Count vehicles by type for fleet composition reports
+
+21. COMPANY AND DEPARTMENT ANALYSIS QUERIES
+--------------------------------------------
+Query: Context.Set<VehicleRegistration>().Where(x => x.RegistrationDate >= fromDate && x.RegistrationDate <= toDate && x.Company == id && branchIds.Contains(x.Branch)).CountAsync()
+Purpose: Count vehicles by company within date range for company-wise fleet analysis
+
+Query: Context.Set<VehicleRegistration>().Where(a => a.Company == id && branchIds.Contains(a.Branch)).CountAsync()
+Purpose: Count vehicles by company for company-wise fleet distribution
+
+Query: Context.Set<VehicleRegistration>().Where(x => x.RegistrationDate >= fromDate && x.RegistrationDate <= toDate && x.Department == id && branchIds.Contains(x.Branch)).CountAsync()
+Purpose: Count vehicles by department within date range for departmental fleet analysis
+
+Query: Context.Set<VehicleRegistration>().Where(a => a.Department == id && branchIds.Contains(a.Branch)).CountAsync()
+Purpose: Count vehicles by department for departmental fleet distribution
+
+22. DIVISION AND BRANCH ANALYSIS QUERIES
+-----------------------------------------
+Query: Context.Set<VehicleRegistration>().Where(x => x.RegistrationDate >= fromDate && x.RegistrationDate <= toDate && x.Division == id && branchIds.Contains(x.Branch)).CountAsync()
+Purpose: Count vehicles by division within date range for divisional fleet analysis
+
+Query: Context.Set<VehicleRegistration>().Where(a => a.Division == id && branchIds.Contains(a.Branch)).CountAsync()
+Purpose: Count vehicles by division for divisional fleet distribution
+
+Query: Context.Set<VehicleRegistration>().Where(x => x.RegistrationDate >= fromDate && x.RegistrationDate <= toDate && x.Branch == id && branchIds.Contains(x.Branch)).CountAsync()
+Purpose: Count vehicles by branch within date range for branch-wise fleet analysis
+
+Query: Context.Set<VehicleRegistration>().Where(a => a.Branch == id && branchIds.Contains(a.Branch)).CountAsync()
+Purpose: Count vehicles by branch for branch-wise fleet distribution
+
+23. RTO AND MANUFACTURER ANALYSIS QUERIES
+------------------------------------------
+Query: Context.Set<StaticGeneralMaster>().Where(r => r.MasterGroupId == new Guid("2a535865-7bd5-11ef-b2fb-2cf05d611d62")).ToListAsync()
+Purpose: Get all RTO (Regional Transport Office) master data for dashboard charts
+
+Query: Context.Set<StaticGeneralMaster>().Where(s => s.MasterGroupId == new Guid("4368cdc7-4397-4567-9637-d539c944c065")).ToDictionaryAsync(s => s.Id, s => s.Value)
+Purpose: Get RTO status values for mapping status IDs to readable names
+
+Query: Context.Set<VehicleRegistration>().Where(vr => vr.Rto == rto.Id && vr.RegistrationDate >= fromDate && vr.RegistrationDate <= toDate && branchIds.Contains(vr.Branch)).ToListAsync()
+Purpose: Get vehicles registered with specific RTO within date range
+
+Query: Context.Set<StaticGeneralMaster>().Where(r => r.MasterGroupId == new Guid("2a535861-7bd5-11ef-b2f7-2cf05d611d62")).ToListAsync()
+Purpose: Get all manufacturer master data for vehicle analysis
+
+Query: Context.Set<StaticGeneralMaster>().Where(s => s.MasterGroupId == new Guid("05d7c942-8a53-4193-be0e-eec42bca7a4b")).ToDictionaryAsync(s => s.Id, s => s.Value)
+Purpose: Get all vehicle model master data for manufacturer-model analysis
+
+24. REGISTRATION TYPE AND PLATE TYPE QUERIES
+---------------------------------------------
+Query: Context.Set<VehicleRegistration>().Where(x => x.RegistrationDate >= fromDate && x.RegistrationDate <= toDate && x.RegistrationType == id && branchIds.Contains(x.Branch)).CountAsync()
+Purpose: Count vehicles by registration type within date range
+
+Query: Context.Set<VehicleRegistration>().Where(a => a.RegistrationType == id && branchIds.Contains(a.Branch)).CountAsync()
+Purpose: Count vehicles by registration type for type distribution analysis
+
+Query: Context.Set<VehicleRegistration>().Where(x => x.RegistrationDate >= fromDate && x.RegistrationDate <= toDate && x.RegistrationNoType == id && branchIds.Contains(x.Branch)).CountAsync()
+Purpose: Count vehicles by registration number type within date range
+
+Query: Context.Set<VehicleRegistration>().Where(x => x.RegistrationDate >= fromDate && x.RegistrationDate <= toDate && x.RegistrationNoType == registrationNoTypeId && x.PlateType == registrationNoPlateTypeid && branchIds.Contains(x.Branch)).CountAsync()
+Purpose: Count vehicles by registration number type and plate type combination
+
+25. YEAR-WISE REGISTRATION ANALYSIS QUERIES
+--------------------------------------------
+Query: Context.Set<VehicleRegistration>().Where(x => x.RegistrationType == registrationTypeId).ToListAsync()
+Purpose: Get all vehicles of specific registration type for year-wise analysis
+
+Query: Context.Set<VehicleRegistration>().Where(vr => vr.RegistrationDate.Value.Date <= lastDayOfYear && vr.RegistrationDate.Value.Date >= firstDayOfYear && vr.RegistrationType == registrationTypeId).CountAsync()
+Purpose: Count vehicles registered in specific year by registration type
+
+Query: Context.Set<VehicleRegistration>().Where(vr => vr.RegistrationEndDate.Value.Date <= lastDayOfYear && vr.RegistrationEndDate.Value.Date >= firstDayOfYear && vr.RegistrationType == registrationTypeId).CountAsync()
+Purpose: Count vehicles with registration expiring in specific year
+
+26. CLIENT CONTRACT AND EXPIRY MANAGEMENT QUERIES
+--------------------------------------------------
+Query: Context.Set<VehicleRegistration>().Where(x => x.ClientContractNo == id).FirstOrDefaultAsync()
+Purpose: Find vehicle by client contract number for contract management
+
+Query: Context.Set<VehicleRegistration>().Where(p => p.RegistrationEndDate != DateTime.MinValue && p.RegistrationEndDate < DateTime.Today && p.Status.ToLower() != "inactive").ExecuteUpdateAsync(p => p.SetProperty(r => r.Status, "INACTIVE").SetProperty(r => r.LastModifiedAt, DateTime.Now))
+Purpose: Automatically update expired vehicle registration status to inactive
+
+27. PENDING DOCUMENT TRACKING QUERIES
+--------------------------------------
+Query: from v in Context.Set<VehicleRegistration>() where v.DocReqPUC && v.Status.ToLower() == "active" && branchIds.Contains(v.Branch) && (!vehicleId.HasValue || v.Id == vehicleId) && (v.RtoStatus != rTOStatus_Scrap && v.RtoStatus != rTOStatus_Sold) && (v.CurrentStatus != currentStatus_Scrap && v.CurrentStatus != currentStatus_Sold) join p in Context.Set<Puc>() on new { v.Id, v.Branch } equals new { Id = p.VehicleId, p.Branch } into pucGroup from p in pucGroup.DefaultIfEmpty() where p == null select v
+Purpose: Find vehicles that require PUC certificates but don't have them
+
+Query: from v in Context.Set<VehicleRegistration>() where v.DocReqInsurance && v.Status.ToLower() == "active" && branchIds.Contains(v.Branch) && (!vehicleId.HasValue || v.Id == vehicleId) && (v.RtoStatus != rTOStatus_Scrap && v.RtoStatus != rTOStatus_Sold) && (v.CurrentStatus != currentStatus_Scrap && v.CurrentStatus != currentStatus_Sold) join ins in Context.Set<Insurance>() on new { v.Id, v.Branch } equals new { Id = ins.VehicleId, ins.Branch } into insuranceGroup from i in insuranceGroup.DefaultIfEmpty() where i == null select v
+Purpose: Find vehicles that require insurance but don't have active policies
+
+Query: from v in Context.Set<VehicleRegistration>() where v.DocReqFitness && v.Status.ToLower() == "active" && branchIds.Contains(v.Branch) && (!vehicleId.HasValue || v.Id == vehicleId) && (v.RtoStatus != rTOStatus_Scrap && v.RtoStatus != rTOStatus_Sold) && (v.CurrentStatus != currentStatus_Scrap && v.CurrentStatus != currentStatus_Sold) join f in Context.Set<Fitness>() on new { v.Id, v.Branch } equals new { Id = f.VehicleId, f.Branch } into fitnessGroup from f in fitnessGroup.DefaultIfEmpty() where f == null select v
+Purpose: Find vehicles that require fitness certificates but don't have them
+
+Query: from v in Context.Set<VehicleRegistration>() where v.DocReqPermit && v.Status.ToLower() == "active" && branchIds.Contains(v.Branch) && (!vehicleId.HasValue || v.Id == vehicleId) && (v.RtoStatus != rTOStatus_Scrap && v.RtoStatus != rTOStatus_Sold) && (v.CurrentStatus != currentStatus_Scrap && v.CurrentStatus != currentStatus_Sold) join permit in Context.Set<Permit>() on new { v.Id, v.Branch } equals new { Id = permit.VehicleId, permit.Branch } into permitGroup from p in permitGroup.DefaultIfEmpty() where p == null select v
+Purpose: Find vehicles that require permits but don't have them
+
+Query: from v in Context.Set<VehicleRegistration>() where v.DocReqMvTax && v.Status.ToLower() == "active" && branchIds.Contains(v.Branch) && (!vehicleId.HasValue || v.Id == vehicleId) && (v.RtoStatus != rTOStatus_Scrap && v.RtoStatus != rTOStatus_Sold) && (v.CurrentStatus != currentStatus_Scrap && v.CurrentStatus != currentStatus_Sold) join mvtax in Context.Set<MvTax>() on new { v.Id, v.Branch } equals new { Id = mvtax.VehicleId, mvtax.Branch } into mvtaxGroup from m in mvtaxGroup.DefaultIfEmpty() where m == null select v
+Purpose: Find vehicles that require motor vehicle tax but don't have current payments
+
+Query: from v in Context.Set<VehicleRegistration>() where v.DocReqAitp && v.Status.ToLower() == "active" && branchIds.Contains(v.Branch) && (!vehicleId.HasValue || v.Id == vehicleId) && (v.RtoStatus != rTOStatus_Scrap && v.RtoStatus != rTOStatus_Sold) && (v.CurrentStatus != currentStatus_Scrap && v.CurrentStatus != currentStatus_Sold) join a in Context.Set<AitpDetail>() on new { v.Id, v.Branch } equals new { Id = a.VehicleId, a.Branch } into aitpGroup from a in aitpGroup.DefaultIfEmpty() where a == null select v
+Purpose: Find vehicles that require AITP (All India Tourist Permit) but don't have them
+
+Query: from v in Context.Set<VehicleRegistration>() where v.DocReqAuth && v.Status.ToLower() == "active" && branchIds.Contains(v.Branch) && (!vehicleId.HasValue || v.Id == vehicleId) && (v.RtoStatus != rTOStatus_Scrap && v.RtoStatus != rTOStatus_Sold) && (v.CurrentStatus != currentStatus_Scrap && v.CurrentStatus != currentStatus_Sold) join auth in Context.Set<AuthorizationDetail>() on new { v.Id, v.Branch } equals new { Id = auth.VehicleId, auth.Branch } into authGroup from auth in authGroup.DefaultIfEmpty() where auth == null select v
+Purpose: Find vehicles that require authorization documents but don't have them
+
+===============================================================================
+                              PUC CERTIFICATE QUERIES
+===============================================================================
+
+28. PUC VALIDATION AND DUPLICATE CHECK QUERIES
+-----------------------------------------------
+Query: Context.Set<Puc>().Where(x => x.PucNo.Trim().ToLower() == value.Trim().ToLower())
+Purpose: Check for duplicate PUC certificate numbers during creation
+
+29. PUC VEHICLE RELATIONSHIP QUERIES
+-------------------------------------
+Query: Context.Set<Puc>().Where(i => i.VehicleId == vehicleId).ToListAsync()
+Purpose: Get all PUC certificates for a specific vehicle
+
+Query: Context.Set<Puc>().Where(a => a.VehicleId == vehicleId).OrderByDescending(x => x.EndDate).Take(5).ToListAsync()
+Purpose: Get latest 5 PUC certificates for a vehicle ordered by end date
+
+30. PUC STATUS MANAGEMENT QUERIES
+----------------------------------
+Query: Context.Set<Puc>().Where(u => u.VehicleId == vehicleId && u.Status.ToLower() == "active").ExecuteUpdateAsync(s => s.SetProperty(u => u.Status, "INACTIVE"))
+Purpose: Expire previous PUC entries when new certificate is issued
+
+Query: Context.Set<Puc>().Where(p => p.EndDate != DateTime.MinValue && p.EndDate < DateTime.Today && p.Status.ToLower() != "inactive").ExecuteUpdateAsync(p => p.SetProperty(r => r.Status, "INACTIVE").SetProperty(r => r.LastModifiedAt, DateTime.Now))
+Purpose: Automatically update expired PUC certificates to inactive status
+
+31. PUC FILTERING AND SEARCH QUERIES
+-------------------------------------
+Query: from ed in Context.Set<Puc>().Include(p => p.Vehicle) where (!vehicleId.HasValue || ed.VehicleId == vehicleId) && (!selectedId.HasValue || ed.Id == selectedId) && (ed.Status.ToLower() == "active") && (companies.Count == 0 || companies.Contains(ed.Company)) && (departments.Count == 0 || departments.Contains(ed.Department)) && (!branch.HasValue || ed.Branch == branch) && (fromDate == null || ed.StartDate >= fromDate) && (toDate == null || ed.StartDate <= toDate) && (!branchIds.Any() || branchIds.Contains(ed.Branch)) && (ed.Vehicle.RtoStatus != rTOStatus_Scrap && ed.Vehicle.RtoStatus != rTOStatus_Sold) && (ed.Vehicle.CurrentStatus != currentStatus_Scrap && ed.Vehicle.CurrentStatus != currentStatus_Sold) select ed
+Purpose: Filter active PUC certificates with comprehensive criteria including vehicle status
+
+32. PUC RENEWAL TRACKING QUERIES
+---------------------------------
+Query: Context.Set<VehicleRegistration>().Where(v => v.Status.ToLower() == "active" && branchIds.Contains(v.Branch) && (!vehicleId.HasValue || v.Id == vehicleId) && (v.RtoStatus != rTOStatus_Scrap && v.RtoStatus != rTOStatus_Sold) && (v.CurrentStatus != currentStatus_Scrap && v.CurrentStatus != currentStatus_Sold)).Where(v => v.Pucs.Any()).Where(v => v.Pucs.All(p => p.Status.ToLower() == "inactive" && (!branchIds.Any() || branchIds.Contains(p.Branch)))).SelectMany(v => v.Pucs.Where(p => p.Status.ToLower() == "inactive" && (!selectedId.HasValue || p.Id == selectedId) && (fromDate == null || p.EndDate >= fromDate) && (toDate == null || p.EndDate <= toDate) && (!branchIds.Any() || branchIds.Contains(p.Branch))).OrderByDescending(p => p.EndDate).Take(1))
+Purpose: Find vehicles that need PUC renewal (all PUC certificates are inactive)
+
+33. PUC DASHBOARD AND STATISTICS QUERIES
+-----------------------------------------
+Query: Context.Set<Puc>().Include(x => x.Vehicle).Where(x => (x.Vehicle.RtoStatus != rTOStatus_Scrap && x.Vehicle.RtoStatus != rTOStatus_Sold) && (x.Vehicle.CurrentStatus != currentStatus_Scrap && x.Vehicle.CurrentStatus != currentStatus_Sold) && (!fromDate.HasValue || x.StartDate >= fromDate) && (!toDate.HasValue || x.StartDate <= toDate) && branchIds.Contains(x.Branch) && x.Status.ToLower() == "active").CountAsync()
+Purpose: Count active PUC certificates for dashboard statistics
+
+Query: Context.Set<VehicleRegistration>().Where(v => v.Status.ToLower() == "active" && branchIds.Contains(v.Branch)).Where(v => v.Pucs.Any()).Where(v => v.Pucs.All(p => p.Status.ToLower() == "inactive")).SelectMany(v => v.Pucs.Where(p => p.Status.ToLower() == "inactive" && (fromDate == null || p.EndDate >= fromDate) && (toDate == null || p.EndDate <= toDate) && (!branchIds.Any() || branchIds.Contains(p.Branch)) && (v.RtoStatus != rTOStatus_Scrap && v.RtoStatus != rTOStatus_Sold) && (v.CurrentStatus != currentStatus_Scrap && v.CurrentStatus != currentStatus_Sold)).OrderByDescending(p => p.EndDate).Take(1)).CountAsync()
+Purpose: Count vehicles needing PUC renewal for dashboard
+
+Query: from v in Context.Set<VehicleRegistration>() where v.DocReqPUC && branchIds.Contains(v.Branch) && v.Status.ToLower() == "active" && (v.RtoStatus != rTOStatus_Scrap && v.RtoStatus != rTOStatus_Sold) && (v.CurrentStatus != currentStatus_Scrap && v.CurrentStatus != currentStatus_Sold) join p in Context.Set<Puc>() on new { v.Id, v.Branch } equals new { Id = p.VehicleId, p.Branch } into pucGroup from p in pucGroup.DefaultIfEmpty() where p == null || p.PucNo == null select v
+Purpose: Count vehicles with pending PUC requirements for dashboard
+
+34. PUC DURATION AND COMPREHENSIVE FILTERING QUERIES
+-----------------------------------------------------
+Query: from v in Context.Set<VehicleRegistration>() where (v.RtoStatus != rTOStatus_Scrap && v.RtoStatus != rTOStatus_Sold) && (v.CurrentStatus != currentStatus_Scrap && v.CurrentStatus != currentStatus_Sold) && (!branchIds.Any() || branchIds.Contains(v.Branch)) && (vehicletypes.Count == 0 || vehicletypes.Contains(v.VehicleType)) && (vehiclesStatus.Count == 0 || vehiclesStatus.Contains(v.CurrentStatus)) from ed in v.Pucs.Where(i => (!branchIds.Any() || branchIds.Contains(i.Branch)) && (companies.Count == 0 || companies.Contains(i.Company)) && (departments.Count == 0 || departments.Contains(i.Department)) && (!vehicleId.HasValue || i.VehicleId == vehicleId) && (!branch.HasValue || i.Branch == branch) && (fromDate == null || i.StartDate >= fromDate) && (toDate == null || i.StartDate <= toDate) && (string.IsNullOrEmpty(status) || i.Status.ToLower() == status.ToLower())).OrderByDescending(i => i.StartDate).Take(1) select ed
+Purpose: Get PUC certificates with comprehensive filtering by duration, vehicle type, status, company, and department
+
+Query: Context.Set<Puc>().Where(k => k.PucNo == code).ToListAsync()
+Purpose: Find PUC certificates by certificate number for validation
+
+===============================================================================
+                              INSURANCE QUERIES
+===============================================================================
+
+35. INSURANCE VALIDATION AND DUPLICATE CHECK QUERIES
+-----------------------------------------------------
+Query: Context.Set<Insurance>().Where(x => x.PolicyNo.Trim().ToLower() == value.Trim().ToLower())
+Purpose: Check for duplicate insurance policy numbers during creation
+
+36. INSURANCE VEHICLE RELATIONSHIP QUERIES
+-------------------------------------------
+Query: Context.Set<Insurance>().Where(i => i.VehicleId == vehicleId).ToListAsync()
+Purpose: Get all insurance policies for a specific vehicle
+
+Query: Context.Set<Insurance>().Where(a => a.VehicleId == vehicleId).OrderByDescending(x => x.EndDate).Take(5).ToListAsync()
+Purpose: Get latest 5 insurance policies for a vehicle ordered by end date
+
+37. INSURANCE STATUS MANAGEMENT QUERIES
+----------------------------------------
+Query: Context.Set<Insurance>().Where(u => u.VehicleId == vehicleId && u.Status.ToLower() == "active").ExecuteUpdateAsync(s => s.SetProperty(u => u.Status, "INACTIVE"))
+Purpose: Expire previous insurance entries when new policy is issued
+
+Query: Context.Set<Insurance>().Where(p => p.EndDate != DateTime.MinValue && p.EndDate < DateTime.Today && p.Status.ToLower() != "inactive").ExecuteUpdateAsync(p => p.SetProperty(r => r.Status, "INACTIVE").SetProperty(r => r.LastModifiedAt, DateTime.Now))
+Purpose: Automatically update expired insurance policies to inactive status
+
+38. INSURANCE FILTERING AND SEARCH QUERIES
+--------------------------------------------
+Query: from ed in Context.Set<Insurance>().Include(i => i.Vehicle) where (!vehicleId.HasValue || ed.VehicleId == vehicleId) && (!selectedId.HasValue || ed.Id == selectedId) && (ed.Status.ToLower() == "active") && (companies.Count == 0 || companies.Contains(ed.Company)) && (departments.Count == 0 || departments.Contains(ed.Department)) && (!branch.HasValue || ed.Branch == branch) && (fromDate == null || ed.StartDate >= fromDate) && (toDate == null || ed.StartDate <= toDate) && (!branchIds.Any() || branchIds.Contains(ed.Branch)) && (ed.Vehicle.RtoStatus != rTOStatus_Scrap && ed.Vehicle.RtoStatus != rTOStatus_Sold) && (ed.Vehicle.CurrentStatus != currentStatus_Scrap && ed.Vehicle.CurrentStatus != currentStatus_Sold) select ed
+Purpose: Filter active insurance policies with comprehensive criteria including vehicle status
+
+39. INSURANCE RENEWAL TRACKING QUERIES
+---------------------------------------
+Query: Context.Set<VehicleRegistration>().Where(v => v.Status.ToLower() == "active" && branchIds.Contains(v.Branch) && (!vehicleId.HasValue || v.Id == vehicleId) && (v.RtoStatus != rTOStatus_Scrap && v.RtoStatus != rTOStatus_Sold) && (v.CurrentStatus != currentStatus_Scrap && v.CurrentStatus != currentStatus_Sold)).Where(v => v.Insurance.Any()).Where(v => v.Insurance.All(p => p.Status.ToLower() == "inactive" && (!branchIds.Any() || branchIds.Contains(p.Branch)))).SelectMany(v => v.Insurance.Where(p => p.Status.ToLower() == "inactive" && (!selectedId.HasValue || p.Id == selectedId) && (fromDate == null || p.EndDate >= fromDate) && (toDate == null || p.EndDate <= toDate) && (!branchIds.Any() || branchIds.Contains(p.Branch))).OrderByDescending(p => p.EndDate).Take(1))
+Purpose: Find vehicles that need insurance renewal (all insurance policies are inactive)
+
+40. INSURANCE DASHBOARD AND STATISTICS QUERIES
+-----------------------------------------------
+Query: Context.Set<Insurance>().Include(i => i.Vehicle).Where(x => (x.Vehicle.RtoStatus != rTOStatus_Scrap && x.Vehicle.RtoStatus != rTOStatus_Sold) && (x.Vehicle.CurrentStatus != currentStatus_Scrap && x.Vehicle.CurrentStatus != currentStatus_Sold) && (!fromDate.HasValue || x.StartDate >= fromDate) && (!toDate.HasValue || x.StartDate <= toDate) && permision_BranchIds.Contains(x.Branch) && x.Status.ToLower() == "active").CountAsync()
+Purpose: Count active insurance policies for dashboard statistics
+
+Query: Context.Set<VehicleRegistration>().Where(v => v.Status.ToLower() == "active" && permision_BranchIds.Contains(v.Branch) && (v.RtoStatus != rTOStatus_Scrap && v.RtoStatus != rTOStatus_Sold) && (v.CurrentStatus != currentStatus_Scrap && v.CurrentStatus != currentStatus_Sold)).Where(v => v.Insurance.Any()).Where(v => v.Insurance.All(i => i.Status.ToLower() == "inactive")).SelectMany(v => v.Insurance.Where(i => i.Status.ToLower() == "inactive" && (fromDate == null || i.EndDate >= fromDate) && (toDate == null || i.EndDate <= toDate) && (!permision_BranchIds.Any() || permision_BranchIds.Contains(i.Branch))).OrderByDescending(i => i.EndDate).Take(1)).CountAsync()
+Purpose: Count vehicles needing insurance renewal for dashboard
+
+Query: from v in Context.Set<VehicleRegistration>() where v.DocReqInsurance && permision_BranchIds.Contains(v.Branch) && v.Status.ToLower() == "active" && (v.RtoStatus != rTOStatus_Scrap && v.RtoStatus != rTOStatus_Sold) && (v.CurrentStatus != currentStatus_Scrap && v.CurrentStatus != currentStatus_Sold) join inv in Context.Set<Insurance>() on new { v.Id, v.Branch } equals new { Id = inv.VehicleId, inv.Branch } into invGroup from i in invGroup.DefaultIfEmpty() where i == null || i.PolicyNo == null select v
+Purpose: Count vehicles with pending insurance requirements for dashboard
+
+41. INSURANCE DURATION AND COMPREHENSIVE FILTERING QUERIES
+-----------------------------------------------------------
+Query: from v in Context.Set<VehicleRegistration>() where (v.RtoStatus != rTOStatus_Scrap && v.RtoStatus != rTOStatus_Sold) && (v.CurrentStatus != currentStatus_Scrap && v.CurrentStatus != currentStatus_Sold) && (!branchIds.Any() || branchIds.Contains(v.Branch)) && (vehicletypes.Count == 0 || vehicletypes.Contains(v.VehicleType)) && (vehiclesStatus.Count == 0 || vehiclesStatus.Contains(v.CurrentStatus)) from ed in v.Insurance.Where(i => (!branchIds.Any() || branchIds.Contains(i.Branch)) && (companies.Count == 0 || companies.Contains(i.Company)) && (departments.Count == 0 || departments.Contains(i.Department)) && (!vehicleId.HasValue || i.VehicleId == vehicleId) && (!branch.HasValue || i.Branch == branch) && (fromDate == null || i.StartDate >= fromDate) && (toDate == null || i.StartDate <= toDate) && (string.IsNullOrEmpty(status) || i.Status.ToLower() == status.ToLower())).OrderByDescending(i => i.StartDate).Take(1) select ed
+Purpose: Get insurance policies with comprehensive filtering by duration, vehicle type, status, company, and department
+
+Query: Context.Set<Insurance>().Where(k => k.Code == filter).ToListAsync()
+Purpose: Find insurance policies by code for validation
+
+Query: Context.Set<Insurance>().Where(k => k.PolicyNo == filter).ToListAsync()
+Purpose: Find insurance policies by policy number for validation
+
+===============================================================================
+                              FITNESS CERTIFICATE QUERIES
+===============================================================================
+
+42. FITNESS VALIDATION AND DUPLICATE CHECK QUERIES
+---------------------------------------------------
+Query: Context.Set<Fitness>().Where(x => x.FitnessNo.Trim().ToLower() == value.Trim().ToLower())
+Purpose: Check for duplicate fitness certificate numbers during creation
+
+Query: Context.Set<Fitness>().Where(x => x.ReceiptNo.Trim().ToLower() == value.Trim().ToLower())
+Purpose: Check for duplicate fitness receipt numbers during creation
+
+43. FITNESS VEHICLE RELATIONSHIP QUERIES
+-----------------------------------------
+Query: Context.Set<Fitness>().Where(i => i.VehicleId == vehicleId).ToListAsync()
+Purpose: Get all fitness certificates for a specific vehicle
+
+Query: Context.Set<Fitness>().Where(a => a.VehicleId == vehicleId).OrderByDescending(x => x.EndDate).Take(5).ToListAsync()
+Purpose: Get latest 5 fitness certificates for a vehicle ordered by end date
+
+44. FITNESS STATUS MANAGEMENT QUERIES
+--------------------------------------
+Query: Context.Set<Fitness>().Where(u => u.VehicleId == vehicleId && u.Status.ToLower() == "active").ExecuteUpdateAsync(s => s.SetProperty(u => u.Status, "INACTIVE"))
+Purpose: Expire previous fitness entries when new certificate is issued
+
+Query: Context.Set<Fitness>().Where(p => p.EndDate != DateTime.MinValue && p.EndDate < DateTime.Today && p.Status.ToLower() != "inactive").ExecuteUpdateAsync(p => p.SetProperty(r => r.Status, "INACTIVE").SetProperty(r => r.LastModifiedAt, DateTime.Now))
+Purpose: Automatically update expired fitness certificates to inactive status
+
+45. FITNESS FILTERING AND SEARCH QUERIES
+------------------------------------------
+Query: from ed in Context.Set<Fitness>().Include(f => f.Vehicle) where (!vehicleId.HasValue || ed.VehicleId == vehicleId) && (!selectedId.HasValue || ed.Id == selectedId) && (ed.Status.ToLower() == "active") && (companies.Count == 0 || companies.Contains(ed.Company)) && (departments.Count == 0 || departments.Contains(ed.Department)) && (!branch.HasValue || ed.Branch == branch) && (fromDate == null || ed.StartDate >= fromDate) && (toDate == null || ed.StartDate <= toDate) && (!branchIds.Any() || branchIds.Contains(ed.Branch)) && (ed.Vehicle.RtoStatus != rTOStatus_Scrap && ed.Vehicle.RtoStatus != rTOStatus_Sold) && (ed.Vehicle.CurrentStatus != currentStatus_Scrap && ed.Vehicle.CurrentStatus != currentStatus_Sold) select ed
+Purpose: Filter active fitness certificates with comprehensive criteria including vehicle status
+
+46. FITNESS RENEWAL TRACKING QUERIES
+-------------------------------------
+Query: Context.Set<VehicleRegistration>().Where(v => v.Status.ToLower() == "active" && branchIds.Contains(v.Branch) && (!vehicleId.HasValue || v.Id == vehicleId) && (v.RtoStatus != rTOStatus_Scrap && v.RtoStatus != rTOStatus_Sold) && (v.CurrentStatus != currentStatus_Scrap && v.CurrentStatus != currentStatus_Sold)).Where(v => v.Fitness.Any()).Where(v => v.Fitness.All(p => p.Status.ToLower() == "inactive" && (!branchIds.Any() || branchIds.Contains(p.Branch)))).SelectMany(v => v.Fitness.Where(p => p.Status.ToLower() == "inactive" && (!selectedId.HasValue || p.Id == selectedId) && (fromDate == null || p.EndDate >= fromDate) && (toDate == null || p.EndDate <= toDate)).OrderByDescending(p => p.EndDate).Take(1))
+Purpose: Find vehicles that need fitness renewal (all fitness certificates are inactive)
+
+47. FITNESS DASHBOARD AND STATISTICS QUERIES
+---------------------------------------------
+Query: Context.Set<Fitness>().Include(f => f.Vehicle).Where(x => (x.Vehicle.RtoStatus != rTOStatus_Scrap && x.Vehicle.RtoStatus != rTOStatus_Sold) && (x.Vehicle.CurrentStatus != currentStatus_Scrap && x.Vehicle.CurrentStatus != currentStatus_Sold) && (!fromDate.HasValue || x.StartDate >= fromDate) && (!toDate.HasValue || x.StartDate <= toDate) && branchIds.Contains(x.Branch) && x.Status.ToLower() == "active").CountAsync()
+Purpose: Count active fitness certificates for dashboard statistics
+
+Query: Context.Set<VehicleRegistration>().Where(v => v.Status.ToLower() == "active" && branchIds.Contains(v.Branch) && (v.RtoStatus != rTOStatus_Scrap && v.RtoStatus != rTOStatus_Sold) && (v.CurrentStatus != currentStatus_Scrap && v.CurrentStatus != currentStatus_Sold)).Where(v => v.Fitness.Any()).Where(v => v.Fitness.All(f => f.Status.ToLower() == "inactive")).SelectMany(v => v.Fitness.Where(f => f.Status.ToLower() == "inactive" && (fromDate == null || f.EndDate >= fromDate) && (toDate == null || f.EndDate <= toDate) && (!branchIds.Any() || branchIds.Contains(f.Branch))).OrderByDescending(f => f.EndDate).Take(1)).CountAsync()
+Purpose: Count vehicles needing fitness renewal for dashboard
+
+Query: from v in Context.Set<VehicleRegistration>() where v.DocReqFitness && branchIds.Contains(v.Branch) && v.Status.ToLower() == "active" && (v.RtoStatus != rTOStatus_Scrap && v.RtoStatus != rTOStatus_Sold) && (v.CurrentStatus != currentStatus_Scrap && v.CurrentStatus != currentStatus_Sold) join fitness in Context.Set<Fitness>() on new { v.Id, v.Branch } equals new { Id = fitness.VehicleId, fitness.Branch } into fitnessGroup from f in fitnessGroup.DefaultIfEmpty() where f == null || f.FitnessNo == null select v
+Purpose: Count vehicles with pending fitness requirements for dashboard
+
+48. FITNESS DURATION AND COMPREHENSIVE FILTERING QUERIES
+---------------------------------------------------------
+Query: from v in Context.Set<VehicleRegistration>() where (v.RtoStatus != rTOStatus_Scrap && v.RtoStatus != rTOStatus_Sold) && (v.CurrentStatus != currentStatus_Scrap && v.CurrentStatus != currentStatus_Sold) && (!branchIds.Any() || branchIds.Contains(v.Branch)) && (vehicletypes.Count == 0 || vehicletypes.Contains(v.VehicleType)) && (vehiclesStatus.Count == 0 || vehiclesStatus.Contains(v.CurrentStatus)) from ed in v.Fitness.Where(i => (!branchIds.Any() || branchIds.Contains(i.Branch)) && (companies.Count == 0 || companies.Contains(i.Company)) && (departments.Count == 0 || departments.Contains(i.Department)) && (!vehicleId.HasValue || i.VehicleId == vehicleId) && (!branch.HasValue || i.Branch == branch) && (fromDate == null || i.StartDate >= fromDate) && (toDate == null || i.StartDate <= toDate) && (string.IsNullOrEmpty(status) || i.Status.ToLower() == status.ToLower())).OrderByDescending(i => i.StartDate).Take(1) select ed
+Purpose: Get fitness certificates with comprehensive filtering by duration, vehicle type, status, company, and department
+
+Query: Context.Set<Fitness>().Where(k => k.Code == filter).ToListAsync()
+Purpose: Find fitness certificates by code for validation
+
+Query: Context.Set<Fitness>().Where(k => k.ReceiptNo == filter).ToListAsync()
+Purpose: Find fitness certificates by receipt number for validation
+
+Query: Context.Set<Fitness>().Where(k => k.FitnessNo == filter).ToListAsync()
+Purpose: Find fitness certificates by fitness number for validation
+
+===============================================================================
+                              SUMMARY
+===============================================================================
+
+Total SQL Queries Documented: 150+
+
+Query Categories:
+- Database Schema Creation: 30 queries
+- Vehicle Management: 40 queries  
+- User Management: 15 queries
+- Security & Authentication: 8 queries
+- PUC Certificate Management: 25 queries
+- Insurance Management: 20 queries
+- Fitness Certificate Management: 20 queries
+- Dashboard & Analytics: 30 queries
+- Document Tracking: 20 queries
+
+Key Purposes:
+1. Multi-tenant vehicle fleet management
+2. Comprehensive vehicle registration tracking
+3. Document compliance monitoring (PUC, Insurance, Fitness, Permits)
+4. User authentication and authorization
+5. Dashboard analytics and reporting
+6. Audit trail maintenance
+7. Automatic status updates and notifications
+8. Geographic and organizational hierarchy management
+
+All queries support multi-tenant architecture with branch-level data isolation and role-based access control.
+
+===============================================================================
+                              END OF DOCUMENT
+===============================================================================

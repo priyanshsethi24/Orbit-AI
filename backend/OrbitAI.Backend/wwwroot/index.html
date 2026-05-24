@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Query Interface</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .container { margin-bottom: 20px; }
+        .question-box { width: 100%; padding: 10px; font-size: 16px; border: 1px solid #ddd; border-radius: 5px; }
+        .btn { padding: 10px 20px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .btn:hover { background: #0056b3; }
+        .btn-secondary { background: #6c757d; }
+        .btn-secondary:hover { background: #545b62; }
+        .overview { background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 10px 0; border-left: 4px solid #007bff; }
+        .sql-query { background: #f1f1f1; padding: 15px; border-radius: 5px; margin: 10px 0; font-family: monospace; white-space: pre-wrap; }
+        .table-container { max-height: 400px; overflow: auto; margin: 10px 0; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; position: sticky; top: 0; }
+        .loading { color: #666; font-style: italic; }
+        .error { color: #dc3545; background: #f8d7da; padding: 10px; border-radius: 5px; }
+        .hidden { display: none; }
+        .examples { background: #e9ecef; padding: 10px; border-radius: 5px; margin: 10px 0; }
+        .example-item { cursor: pointer; padding: 5px; margin: 2px 0; border-radius: 3px; }
+        .example-item:hover { background: #dee2e6; }
+    </style>
+</head>
+<body>
+    <h1>🤖 AI-Powered Database Query Interface</h1>
+    
+    <div class="container">
+        <textarea class="question-box" id="questionInput" placeholder="Ask anything about your vehicle database... e.g., 'Show me vehicles with expired PUC certificates'"></textarea>
+        <br>
+        <button class="btn" onclick="processQuery()">Ask AI</button>
+        <button class="btn btn-secondary" onclick="showExamples()">Show Examples</button>
+    </div>
+
+    <div id="examples" class="examples hidden">
+        <h3>Example Questions:</h3>
+        <div id="examplesList"></div>
+    </div>
+
+    <div id="loading" class="loading hidden">🔄 Processing your query...</div>
+    <div id="error" class="error hidden"></div>
+
+    <div id="results" class="hidden">
+        <h3>📋 AI Overview</h3>
+        <div id="aiOverview" class="overview"></div>
+        
+        <button class="btn btn-secondary" id="showTableBtn" onclick="toggleTable()">📊 Show Table Data</button>
+        <button class="btn btn-secondary" id="showSqlBtn" onclick="toggleSQL()">🔧 Show SQL Query</button>
+        <button class="btn btn-secondary" id="printBtn" onclick="printTable()" style="display:none;">🖨️ Print Table</button>
+        
+        <div id="sqlQuery" class="sql-query hidden"></div>
+        <div id="tableData" class="table-container hidden"></div>
+    </div>
+
+    <script>
+        const API_BASE = '/api/AIQuery';
+        
+        async function processQuery() {
+            const question = document.getElementById('questionInput').value.trim();
+            if (!question) {
+                alert('Please enter a question');
+                return;
+            }
+
+            showLoading(true);
+            hideError();
+            hideResults();
+
+            try {
+                const response = await fetch(`${API_BASE}/query`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayResults(data);
+                } else {
+                    showError(data.error || 'Query failed');
+                }
+            } catch (error) {
+                showError('Network error: ' + error.message);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        async function showExamples() {
+            try {
+                const response = await fetch(`${API_BASE}/examples`);
+                const data = await response.json();
+                
+                const examplesDiv = document.getElementById('examples');
+                const examplesList = document.getElementById('examplesList');
+                
+                examplesList.innerHTML = data.examples.map(example => 
+                    `<div class="example-item" onclick="useExample('${example}')">${example}</div>`
+                ).join('');
+                
+                examplesDiv.classList.toggle('hidden');
+            } catch (error) {
+                showError('Failed to load examples');
+            }
+        }
+
+        function useExample(example) {
+            document.getElementById('questionInput').value = example;
+            document.getElementById('examples').classList.add('hidden');
+        }
+
+        function displayResults(data) {
+            document.getElementById('aiOverview').textContent = data.aiOverview;
+            document.getElementById('sqlQuery').textContent = data.sqlQuery;
+            
+            // Create table
+            const tableData = data.tableData;
+            if (tableData && tableData.length > 0) {
+                const table = createTable(tableData);
+                document.getElementById('tableData').innerHTML = table;
+            } else {
+                document.getElementById('tableData').innerHTML = '<p>No data found</p>';
+            }
+            
+            document.getElementById('results').classList.remove('hidden');
+            
+            // Reset button states
+            document.getElementById('tableData').classList.add('hidden');
+            document.getElementById('sqlQuery').classList.add('hidden');
+            document.getElementById('showTableBtn').textContent = '📊 Show Table Data';
+            document.getElementById('showSqlBtn').textContent = '🔧 Show SQL Query';
+            document.getElementById('printBtn').style.display = 'none';
+        }
+
+        function createTable(data) {
+            if (!data || data.length === 0) return '<p>No data</p>';
+            
+            const headers = Object.keys(data[0]);
+            const headerRow = headers.map(h => `<th>${h}</th>`).join('');
+            const rows = data.map(row => 
+                `<tr>${headers.map(h => `<td>${row[h] || ''}</td>`).join('')}</tr>`
+            ).join('');
+            
+            return `<table><thead><tr>${headerRow}</tr></thead><tbody>${rows}</tbody></table>`;
+        }
+
+        function toggleTable() {
+            const tableDiv = document.getElementById('tableData');
+            const btn = document.getElementById('showTableBtn');
+            const printBtn = document.getElementById('printBtn');
+            
+            if (tableDiv.classList.contains('hidden')) {
+                tableDiv.classList.remove('hidden');
+                btn.textContent = '📊 Hide Table Data';
+                printBtn.style.display = 'inline-block';
+            } else {
+                tableDiv.classList.add('hidden');
+                btn.textContent = '📊 Show Table Data';
+                printBtn.style.display = 'none';
+            }
+        }
+
+        function printTable() {
+            const question = document.getElementById('questionInput').value;
+            const overview = document.getElementById('aiOverview').textContent;
+            const tableHtml = document.getElementById('tableData').innerHTML;
+            
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Query Results - ${question}</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; margin: 20px; }
+                        h1 { color: #333; border-bottom: 2px solid #007bff; padding-bottom: 10px; }
+                        .overview { background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 15px 0; border-left: 4px solid #007bff; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+                        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+                        th { background-color: #f2f2f2; font-weight: bold; }
+                        tr:nth-child(even) { background-color: #f9f9f9; }
+                        .print-info { color: #666; font-size: 12px; margin-top: 20px; }
+                    </style>
+                </head>
+                <body>
+                    <h1>Database Query Results</h1>
+                    <p><strong>Question:</strong> ${question}</p>
+                    <div class="overview">
+                        <h3>AI Overview:</h3>
+                        <p>${overview}</p>
+                    </div>
+                    ${tableHtml}
+                    <div class="print-info">
+                        <p>Generated on: ${new Date().toLocaleString()}</p>
+                        <p>Source: AI-Powered Database Query System</p>
+                    </div>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        function toggleSQL() {
+            const sqlDiv = document.getElementById('sqlQuery');
+            const btn = document.getElementById('showSqlBtn');
+            
+            if (sqlDiv.classList.contains('hidden')) {
+                sqlDiv.classList.remove('hidden');
+                btn.textContent = '🔧 Hide SQL Query';
+            } else {
+                sqlDiv.classList.add('hidden');
+                btn.textContent = '🔧 Show SQL Query';
+            }
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').classList.toggle('hidden', !show);
+        }
+
+        function hideError() {
+            document.getElementById('error').classList.add('hidden');
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('error');
+            errorDiv.textContent = message;
+            errorDiv.classList.remove('hidden');
+        }
+
+        function hideResults() {
+            document.getElementById('results').classList.add('hidden');
+        }
+
+        // Enter key support
+        document.getElementById('questionInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                processQuery();
+            }
+        });
+    </script>
+</body>
+</html>

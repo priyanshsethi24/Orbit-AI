@@ -1,0 +1,8 @@
+"table_name","column_name","foreign_table","foreign_column"
+"city","country_id","country","id"
+"city","district_id","district","id"
+"city","state_id","state","id"
+"district","country_id","country","id"
+"district","state_id","state","id"
+"state","country_id","country","id"
+"static_general_master","master_group_id","static_master_group","id"

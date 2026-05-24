@@ -1,0 +1,557 @@
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.csproj.AssemblyReference.cache
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.GeneratedMSBuildEditorConfig.editorconfig
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.AssemblyInfoInputs.cache
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.AssemblyInfo.cs
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.csproj.CoreCompileInputs.cache
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.MvcApplicationPartsAssemblyInfo.cs
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.MvcApplicationPartsAssemblyInfo.cache
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.sourcelink.json
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/appsettings.Development.json
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/appsettings.json
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.staticwebassets.runtime.json
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.exe
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.deps.json
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.runtimeconfig.json
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.pdb
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Azure.AI.OpenAI.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Azure.Core.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Azure.Identity.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Dapper.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.AspNetCore.OpenApi.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Bcl.AsyncInterfaces.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Data.SqlClient.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Abstractions.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Relational.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.SqlServer.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Caching.Abstractions.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Caching.Memory.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Configuration.Abstractions.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Logging.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Logging.Abstractions.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Options.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Primitives.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Identity.Client.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Identity.Client.Extensions.Msal.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Abstractions.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.JsonWebTokens.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Logging.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Tokens.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.OpenApi.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.SqlServer.Server.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Win32.SystemEvents.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Npgsql.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Swashbuckle.AspNetCore.Swagger.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Swashbuckle.AspNetCore.SwaggerGen.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/Swashbuckle.AspNetCore.SwaggerUI.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/System.ClientModel.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Configuration.ConfigurationManager.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Diagnostics.DiagnosticSource.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Drawing.Common.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Formats.Asn1.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/System.IdentityModel.Tokens.Jwt.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/System.IO.Pipelines.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Memory.Data.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Runtime.Caching.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Security.Cryptography.ProtectedData.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Security.Permissions.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Text.Encodings.Web.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Text.Json.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Windows.Extensions.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/unix/lib/net6.0/Microsoft.Data.SqlClient.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/Microsoft.Data.SqlClient.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win-arm/native/Microsoft.Data.SqlClient.SNI.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win-arm64/native/Microsoft.Data.SqlClient.SNI.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win-x64/native/Microsoft.Data.SqlClient.SNI.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win-x86/native/Microsoft.Data.SqlClient.SNI.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/Microsoft.Win32.SystemEvents.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/unix/lib/net6.0/System.Drawing.Common.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Drawing.Common.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Runtime.Caching.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Security.Cryptography.ProtectedData.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/browser/lib/net8.0/System.Text.Encodings.Web.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Windows.Extensions.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets.build.json
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets.development.json
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets/msbuild.OrbitAI.Backend.Microsoft.AspNetCore.StaticWebAssets.props
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets/msbuild.build.OrbitAI.Backend.props
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.OrbitAI.Backend.props
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.OrbitAI.Backend.props
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets.pack.json
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/obj/Debug/net8.0/scopedcss/bundle/OrbitAI.Backend.styles.css
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI..3CD6A10F.Up2Date
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/obj/Debug/net8.0/refint/OrbitAI.Backend.dll
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.pdb
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.genruntimeconfig.cache
+D:/Chartered ERP/Orbit-AI/backend/OrbitAI.Backend/obj/Debug/net8.0/ref/OrbitAI.Backend.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/appsettings.Development.json
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/appsettings.json
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.staticwebassets.runtime.json
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.deps.json
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.runtimeconfig.json
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.pdb
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Azure.AI.OpenAI.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Azure.Core.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Azure.Identity.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Dapper.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.AspNetCore.OpenApi.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Bcl.AsyncInterfaces.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Data.SqlClient.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Abstractions.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Relational.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.SqlServer.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Caching.Abstractions.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Caching.Memory.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Configuration.Abstractions.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Logging.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Logging.Abstractions.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Options.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Primitives.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Identity.Client.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Identity.Client.Extensions.Msal.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Abstractions.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.JsonWebTokens.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Logging.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Tokens.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.OpenApi.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.SqlServer.Server.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Win32.SystemEvents.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Npgsql.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Swashbuckle.AspNetCore.Swagger.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Swashbuckle.AspNetCore.SwaggerGen.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Swashbuckle.AspNetCore.SwaggerUI.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.ClientModel.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Configuration.ConfigurationManager.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Diagnostics.DiagnosticSource.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Drawing.Common.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Formats.Asn1.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.IdentityModel.Tokens.Jwt.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.IO.Pipelines.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Memory.Data.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Runtime.Caching.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Security.Cryptography.ProtectedData.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Security.Permissions.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Text.Encodings.Web.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Text.Json.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Windows.Extensions.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/unix/lib/net6.0/Microsoft.Data.SqlClient.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/Microsoft.Data.SqlClient.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win-arm/native/Microsoft.Data.SqlClient.SNI.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win-arm64/native/Microsoft.Data.SqlClient.SNI.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win-x64/native/Microsoft.Data.SqlClient.SNI.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win-x86/native/Microsoft.Data.SqlClient.SNI.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/Microsoft.Win32.SystemEvents.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/unix/lib/net6.0/System.Drawing.Common.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Drawing.Common.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Runtime.Caching.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Security.Cryptography.ProtectedData.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/browser/lib/net8.0/System.Text.Encodings.Web.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Windows.Extensions.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.csproj.AssemblyReference.cache
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.GeneratedMSBuildEditorConfig.editorconfig
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.AssemblyInfoInputs.cache
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.AssemblyInfo.cs
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.csproj.CoreCompileInputs.cache
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.MvcApplicationPartsAssemblyInfo.cs
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.MvcApplicationPartsAssemblyInfo.cache
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.sourcelink.json
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets.build.json
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets.development.json
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets/msbuild.OrbitAI.Backend.Microsoft.AspNetCore.StaticWebAssets.props
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets/msbuild.build.OrbitAI.Backend.props
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.OrbitAI.Backend.props
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.OrbitAI.Backend.props
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets.pack.json
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/scopedcss/bundle/OrbitAI.Backend.styles.css
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI..3CD6A10F.Up2Date
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/refint/OrbitAI.Backend.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.pdb
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.genruntimeconfig.cache
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/ref/OrbitAI.Backend.dll
+/home/priyansh-sethi/Documents/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/CsvHelper.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/appsettings.Development.json
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/appsettings.json
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.staticwebassets.runtime.json
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.deps.json
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.runtimeconfig.json
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.pdb
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Azure.AI.OpenAI.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Azure.Core.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Azure.Identity.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/CsvHelper.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Dapper.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.AspNetCore.OpenApi.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Bcl.AsyncInterfaces.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Data.SqlClient.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Abstractions.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Relational.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.SqlServer.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Caching.Abstractions.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Caching.Memory.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Configuration.Abstractions.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Logging.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Logging.Abstractions.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Options.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Primitives.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Identity.Client.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Identity.Client.Extensions.Msal.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Abstractions.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.JsonWebTokens.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Logging.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Tokens.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.OpenApi.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.SqlServer.Server.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Win32.SystemEvents.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Npgsql.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Swashbuckle.AspNetCore.Swagger.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Swashbuckle.AspNetCore.SwaggerGen.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Swashbuckle.AspNetCore.SwaggerUI.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.ClientModel.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Configuration.ConfigurationManager.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Diagnostics.DiagnosticSource.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Drawing.Common.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Formats.Asn1.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.IdentityModel.Tokens.Jwt.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.IO.Pipelines.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Memory.Data.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Runtime.Caching.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Security.Cryptography.ProtectedData.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Security.Permissions.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Text.Encodings.Web.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Text.Json.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Windows.Extensions.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/unix/lib/net6.0/Microsoft.Data.SqlClient.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/Microsoft.Data.SqlClient.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win-arm/native/Microsoft.Data.SqlClient.SNI.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win-arm64/native/Microsoft.Data.SqlClient.SNI.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win-x64/native/Microsoft.Data.SqlClient.SNI.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win-x86/native/Microsoft.Data.SqlClient.SNI.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/Microsoft.Win32.SystemEvents.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/unix/lib/net6.0/System.Drawing.Common.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Drawing.Common.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Runtime.Caching.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Security.Cryptography.ProtectedData.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/browser/lib/net8.0/System.Text.Encodings.Web.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Windows.Extensions.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.csproj.AssemblyReference.cache
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.GeneratedMSBuildEditorConfig.editorconfig
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.AssemblyInfoInputs.cache
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.AssemblyInfo.cs
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.csproj.CoreCompileInputs.cache
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.MvcApplicationPartsAssemblyInfo.cs
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.MvcApplicationPartsAssemblyInfo.cache
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.sourcelink.json
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets.build.json
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets.development.json
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets/msbuild.OrbitAI.Backend.Microsoft.AspNetCore.StaticWebAssets.props
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets/msbuild.build.OrbitAI.Backend.props
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.OrbitAI.Backend.props
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.OrbitAI.Backend.props
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets.pack.json
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/scopedcss/bundle/OrbitAI.Backend.styles.css
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI..3CD6A10F.Up2Date
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/refint/OrbitAI.Backend.dll
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.pdb
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.genruntimeconfig.cache
+/media/priyansh-sethi/New Volume/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/ref/OrbitAI.Backend.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/appsettings.Development.json
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/appsettings.json
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.staticwebassets.runtime.json
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.deps.json
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.runtimeconfig.json
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.pdb
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Azure.AI.OpenAI.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Azure.Core.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Azure.Identity.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/CsvHelper.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Dapper.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.AspNetCore.OpenApi.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Bcl.AsyncInterfaces.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Data.SqlClient.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Abstractions.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Relational.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.SqlServer.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Caching.Abstractions.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Caching.Memory.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Configuration.Abstractions.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Logging.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Logging.Abstractions.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Options.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Primitives.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Identity.Client.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Identity.Client.Extensions.Msal.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Abstractions.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.JsonWebTokens.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Logging.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Tokens.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.OpenApi.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.SqlServer.Server.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Win32.SystemEvents.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Npgsql.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Swashbuckle.AspNetCore.Swagger.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Swashbuckle.AspNetCore.SwaggerGen.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Swashbuckle.AspNetCore.SwaggerUI.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.ClientModel.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Configuration.ConfigurationManager.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Diagnostics.DiagnosticSource.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Drawing.Common.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Formats.Asn1.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.IdentityModel.Tokens.Jwt.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.IO.Pipelines.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Memory.Data.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Runtime.Caching.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Security.Cryptography.ProtectedData.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Security.Permissions.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Text.Encodings.Web.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Text.Json.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Windows.Extensions.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/unix/lib/net6.0/Microsoft.Data.SqlClient.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/Microsoft.Data.SqlClient.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win-arm/native/Microsoft.Data.SqlClient.SNI.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win-arm64/native/Microsoft.Data.SqlClient.SNI.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win-x64/native/Microsoft.Data.SqlClient.SNI.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win-x86/native/Microsoft.Data.SqlClient.SNI.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/Microsoft.Win32.SystemEvents.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/unix/lib/net6.0/System.Drawing.Common.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Drawing.Common.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Runtime.Caching.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Security.Cryptography.ProtectedData.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/browser/lib/net8.0/System.Text.Encodings.Web.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Windows.Extensions.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.csproj.AssemblyReference.cache
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.GeneratedMSBuildEditorConfig.editorconfig
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.AssemblyInfoInputs.cache
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.AssemblyInfo.cs
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.csproj.CoreCompileInputs.cache
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.MvcApplicationPartsAssemblyInfo.cs
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.MvcApplicationPartsAssemblyInfo.cache
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.sourcelink.json
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets.build.json
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets.development.json
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets/msbuild.OrbitAI.Backend.Microsoft.AspNetCore.StaticWebAssets.props
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets/msbuild.build.OrbitAI.Backend.props
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.OrbitAI.Backend.props
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.OrbitAI.Backend.props
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets.pack.json
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/scopedcss/bundle/OrbitAI.Backend.styles.css
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI..3CD6A10F.Up2Date
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/refint/OrbitAI.Backend.dll
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.pdb
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.genruntimeconfig.cache
+/media/priyansh-sethi/Windows4/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/ref/OrbitAI.Backend.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/appsettings.Development.json
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/appsettings.json
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.staticwebassets.runtime.json
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.deps.json
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.runtimeconfig.json
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.pdb
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Azure.AI.OpenAI.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Azure.Core.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Azure.Identity.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/CsvHelper.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Dapper.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.AspNetCore.OpenApi.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Bcl.AsyncInterfaces.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Data.SqlClient.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Abstractions.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Relational.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.SqlServer.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Caching.Abstractions.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Caching.Memory.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Configuration.Abstractions.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Logging.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Logging.Abstractions.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Options.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Primitives.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Identity.Client.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Identity.Client.Extensions.Msal.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Abstractions.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.JsonWebTokens.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Logging.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Tokens.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.OpenApi.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.SqlServer.Server.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Win32.SystemEvents.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Npgsql.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Swashbuckle.AspNetCore.Swagger.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Swashbuckle.AspNetCore.SwaggerGen.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/Swashbuckle.AspNetCore.SwaggerUI.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.ClientModel.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Configuration.ConfigurationManager.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Diagnostics.DiagnosticSource.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Drawing.Common.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Formats.Asn1.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.IdentityModel.Tokens.Jwt.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.IO.Pipelines.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Memory.Data.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Runtime.Caching.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Security.Cryptography.ProtectedData.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Security.Permissions.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Text.Encodings.Web.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Text.Json.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/System.Windows.Extensions.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/unix/lib/net6.0/Microsoft.Data.SqlClient.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/Microsoft.Data.SqlClient.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win-arm/native/Microsoft.Data.SqlClient.SNI.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win-arm64/native/Microsoft.Data.SqlClient.SNI.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win-x64/native/Microsoft.Data.SqlClient.SNI.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win-x86/native/Microsoft.Data.SqlClient.SNI.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/Microsoft.Win32.SystemEvents.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/unix/lib/net6.0/System.Drawing.Common.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Drawing.Common.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Runtime.Caching.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Security.Cryptography.ProtectedData.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/browser/lib/net8.0/System.Text.Encodings.Web.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Windows.Extensions.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.csproj.AssemblyReference.cache
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.GeneratedMSBuildEditorConfig.editorconfig
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.AssemblyInfoInputs.cache
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.AssemblyInfo.cs
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.csproj.CoreCompileInputs.cache
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.MvcApplicationPartsAssemblyInfo.cs
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.MvcApplicationPartsAssemblyInfo.cache
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.sourcelink.json
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets.build.json
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets.development.json
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets/msbuild.OrbitAI.Backend.Microsoft.AspNetCore.StaticWebAssets.props
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets/msbuild.build.OrbitAI.Backend.props
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.OrbitAI.Backend.props
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.OrbitAI.Backend.props
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets.pack.json
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/scopedcss/bundle/OrbitAI.Backend.styles.css
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI..3CD6A10F.Up2Date
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/refint/OrbitAI.Backend.dll
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.pdb
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.genruntimeconfig.cache
+/home/priyansh-sethi/chartered erp/ai-service/backend/OrbitAI.Backend/obj/Debug/net8.0/ref/OrbitAI.Backend.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/appsettings.Development.json
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/appsettings.json
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.staticwebassets.runtime.json
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.deps.json
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.runtimeconfig.json
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/OrbitAI.Backend.pdb
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Azure.AI.OpenAI.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Azure.Core.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Azure.Identity.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/CsvHelper.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Dapper.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.AspNetCore.OpenApi.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Bcl.AsyncInterfaces.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Data.SqlClient.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Abstractions.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Relational.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.SqlServer.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Caching.Abstractions.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Caching.Memory.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Configuration.Abstractions.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Logging.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Logging.Abstractions.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Options.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Extensions.Primitives.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Identity.Client.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Identity.Client.Extensions.Msal.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Abstractions.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.JsonWebTokens.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Logging.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.IdentityModel.Tokens.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.OpenApi.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.SqlServer.Server.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Microsoft.Win32.SystemEvents.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Npgsql.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Swashbuckle.AspNetCore.Swagger.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Swashbuckle.AspNetCore.SwaggerGen.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/Swashbuckle.AspNetCore.SwaggerUI.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/System.ClientModel.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/System.Configuration.ConfigurationManager.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/System.Diagnostics.DiagnosticSource.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/System.Drawing.Common.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/System.Formats.Asn1.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/System.IdentityModel.Tokens.Jwt.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/System.IO.Pipelines.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/System.Memory.Data.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/System.Runtime.Caching.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/System.Security.Cryptography.ProtectedData.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/System.Security.Permissions.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/System.Text.Encodings.Web.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/System.Text.Json.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/System.Windows.Extensions.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/runtimes/unix/lib/net6.0/Microsoft.Data.SqlClient.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/Microsoft.Data.SqlClient.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win-arm/native/Microsoft.Data.SqlClient.SNI.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win-arm64/native/Microsoft.Data.SqlClient.SNI.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win-x64/native/Microsoft.Data.SqlClient.SNI.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win-x86/native/Microsoft.Data.SqlClient.SNI.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/Microsoft.Win32.SystemEvents.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/runtimes/unix/lib/net6.0/System.Drawing.Common.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Drawing.Common.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Runtime.Caching.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Security.Cryptography.ProtectedData.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/runtimes/browser/lib/net8.0/System.Text.Encodings.Web.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Windows.Extensions.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.csproj.AssemblyReference.cache
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.GeneratedMSBuildEditorConfig.editorconfig
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.AssemblyInfoInputs.cache
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.AssemblyInfo.cs
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.csproj.CoreCompileInputs.cache
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.MvcApplicationPartsAssemblyInfo.cs
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.MvcApplicationPartsAssemblyInfo.cache
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.sourcelink.json
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets.build.json
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets.development.json
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets/msbuild.OrbitAI.Backend.Microsoft.AspNetCore.StaticWebAssets.props
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets/msbuild.build.OrbitAI.Backend.props
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.OrbitAI.Backend.props
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.OrbitAI.Backend.props
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/obj/Debug/net8.0/staticwebassets.pack.json
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/obj/Debug/net8.0/scopedcss/bundle/OrbitAI.Backend.styles.css
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI..3CD6A10F.Up2Date
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/obj/Debug/net8.0/refint/OrbitAI.Backend.dll
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.pdb
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/obj/Debug/net8.0/OrbitAI.Backend.genruntimeconfig.cache
+/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/obj/Debug/net8.0/ref/OrbitAI.Backend.dll

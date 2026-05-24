@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="../buildMultiTargeting/OrbitAI.Backend.props" />
+</Project>

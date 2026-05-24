@@ -1,0 +1,39 @@
+{
+  "Version": 1,
+  "Hash": "9oIBcWxwgSvHkI1ibTQS3MpHm2UJyQLT/lGlJ0eOif0=",
+  "Source": "OrbitAI.Backend",
+  "BasePath": "_content/OrbitAI.Backend",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "OrbitAI.Backend/wwwroot",
+      "Source": "OrbitAI.Backend",
+      "ContentRoot": "/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/wwwroot/",
+      "BasePath": "_content/OrbitAI.Backend",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/wwwroot/index.html",
+      "SourceId": "OrbitAI.Backend",
+      "SourceType": "Discovered",
+      "ContentRoot": "/home/priyansh-sethi/chartered erp/Orbit-AI/backend_P/OrbitAI.Backend/wwwroot/",
+      "BasePath": "_content/OrbitAI.Backend",
+      "RelativePath": "index.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/index.html"
+    }
+  ]
+}

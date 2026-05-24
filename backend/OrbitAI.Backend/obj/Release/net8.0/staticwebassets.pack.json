@@ -1,0 +1,25 @@
+{
+  "Files": [
+    {
+      "Id": "D:\\Chartered ERP\\Orbit-AI\\backend\\OrbitAI.Backend\\wwwroot\\index.html",
+      "PackagePath": "staticwebassets\\index.html"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\staticwebassets\\msbuild.OrbitAI.Backend.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\staticwebassets\\msbuild.build.OrbitAI.Backend.props",
+      "PackagePath": "build\\OrbitAI.Backend.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.OrbitAI.Backend.props",
+      "PackagePath": "buildMultiTargeting\\OrbitAI.Backend.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\staticwebassets\\msbuild.buildTransitive.OrbitAI.Backend.props",
+      "PackagePath": "buildTransitive\\OrbitAI.Backend.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

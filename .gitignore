@@ -1,0 +1,17 @@
+# Environment files
+.env
+*.env
+
+# IDE
+.vs/
+.vscode/
+.idea/
+
+# .NET
+bin/
+obj/
+
+# Python
+__pycache__/
+*.pyc
+venv/

@@ -1,0 +1,99 @@
+/* Enhanced Table Styling for Orbit AI */
+
+.table-container {
+    margin-top: 15px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.table {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.table thead th {
+    font-weight: bold !important;
+    background-color: #f8f9fa !important;
+    color: #495057 !important;
+    padding: 12px 15px !important;
+    border-bottom: 2px solid #dee2e6 !important;
+    text-transform: none !important;
+    letter-spacing: 0.5px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 10px 15px;
+    vertical-align: middle;
+    border-top: 1px solid #dee2e6;
+    color: #495057;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(0,0,0,0.02);
+}
+
+.table tbody tr:hover {
+    background-color: rgba(0,123,255,0.05);
+    transition: background-color 0.2s ease;
+}
+
+/* Responsive table */
+@media (max-width: 768px) {
+    .table-container {
+        overflow-x: auto;
+    }
+    
+    .table {
+        min-width: 600px;
+    }
+    
+    .table thead th,
+    .table tbody td {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
+
+/* Column header formatting */
+.formatted-header {
+    font-weight: bold;
+    color: #2c3e50;
+    text-align: center;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-bottom: 3px solid #007bff;
+}
+
+/* Data cell formatting */
+.data-cell {
+    text-align: left;
+    padding: 12px;
+}
+
+.data-cell.numeric {
+    text-align: right;
+    font-family: 'Courier New', monospace;
+}
+
+.data-cell.date {
+    text-align: center;
+    color: #6c757d;
+}
+
+/* Status indicators */
+.status-active {
+    color: #28a745;
+    font-weight: 600;
+}
+
+.status-expired {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+.status-pending {
+    color: #ffc107;
+    font-weight: 600;
+}

@@ -1,0 +1,3 @@
+"table_name","column_name","foreign_table","foreign_column"
+"jobparameter","jobid","job","id"
+"state","jobid","job","id"

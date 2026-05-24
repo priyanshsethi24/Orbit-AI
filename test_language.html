@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Language Test</title>
+</head>
+<body>
+    <h1>Speech Synthesis Language Test</h1>
+    
+    <select id="langSelect">
+        <option value="en">English</option>
+        <option value="hi">Hindi</option>
+        <option value="gu">Gujarati</option>
+    </select>
+    
+    <button onclick="testSpeech()">Test Speech</button>
+    <button onclick="listVoices()">List Voices</button>
+    
+    <div id="output"></div>
+    
+    <script>
+        const testTexts = {
+            en: "Hello, this is a test of English speech synthesis.",
+            hi: "नमस्ते, यह हिंदी भाषण संश्लेषण का परीक्षण है।",
+            gu: "નમસ્તે, આ ગુજરાતી ભાષણ સંશ્લેષણનું પરીક્ષણ છે।"
+        };
+        
+        function testSpeech() {
+            const lang = document.getElementById('langSelect').value;
+            const text = testTexts[lang];
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            const voices = speechSynthesis.getVoices();
+            
+            let voice = null;
+            if (lang === 'hi') {
+                voice = voices.find(v => v.lang === 'hi-IN' || v.lang === 'hi');
+            } else if (lang === 'gu') {
+                voice = voices.find(v => v.lang === 'gu-IN' || v.lang === 'gu');
+            } else {
+                voice = voices.find(v => v.lang === 'en-US' || v.lang === 'en-GB');
+            }
+            
+            if (voice) {
+                utterance.voice = voice;
+                utterance.lang = voice.lang;
+            } else {
+                utterance.lang = lang === 'hi' ? 'hi-IN' : lang === 'gu' ? 'gu-IN' : 'en-US';
+            }
+            
+            speechSynthesis.speak(utterance);
+        }
+        
+        function listVoices() {
+            const voices = speechSynthesis.getVoices();
+            const output = document.getElementById('output');
+            
+            const hindiVoices = voices.filter(v => v.lang.includes('hi'));
+            const gujaratiVoices = voices.filter(v => v.lang.includes('gu'));
+            const englishVoices = voices.filter(v => v.lang.includes('en'));
+            
+            output.innerHTML = `
+                <h3>Available Voices:</h3>
+                <h4>Hindi Voices (${hindiVoices.length}):</h4>
+                ${hindiVoices.map(v => `<p>${v.name} (${v.lang})</p>`).join('')}
+                
+                <h4>Gujarati Voices (${gujaratiVoices.length}):</h4>
+                ${gujaratiVoices.map(v => `<p>${v.name} (${v.lang})</p>`).join('')}
+                
+                <h4>English Voices (${englishVoices.length}):</h4>
+                ${englishVoices.slice(0, 5).map(v => `<p>${v.name} (${v.lang})</p>`).join('')}
+            `;
+        }
+        
+        // Load voices when page loads
+        speechSynthesis.onvoiceschanged = listVoices;
+        window.onload = listVoices;
+    </script>
+</body>
+</html>

@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbit AI - Chartered ERP Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,300;0,400;0,700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='table-enhancements.css') }}" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="{{ url_for('static', filename='table-enhancements.js') }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+</head>
+<body>
+    <div class="app-container">
+
+
+        <!-- Main Content -->
+        <div class="app-main full-width">
+            <!-- Header -->
+            <div class="app-header header-shadow">
+                <div class="app-header__content">
+                    <div class="app-header-left">
+                        <div class="headerTextClass">
+                            <i class="vsm-icon fas fa-robot"></i>
+                            <h3 class="text-themecolor pl-0 font-weight-bold">Orbit AI Assistant</h3>
+                        </div>
+                    </div>
+                    <div class="app-header-right">
+                        <div class="language-selector">
+                            <select onchange="changeLanguage(this.value)" id="language-select" class="form-select form-select-sm">
+                                <option value="en">English</option>
+                                <option value="hi">हिंदी</option>
+                                <option value="gu">ગુજરાતી</option>
+                            </select>
+                        </div>
+                        <div class="voice-controls">
+                            <button onclick="toggleVoiceResponses()" id="voice-toggle" class="btn btn-sm btn-outline-light" title="Toggle Voice Responses">
+                                <i class="fas fa-volume-up" id="voice-toggle-icon"></i>
+                            </button>
+                            <button onclick="stopSpeech()" id="voice-stop" class="btn btn-sm btn-outline-danger" title="Stop Voice" style="display: none; margin-left: 5px;">
+                                <i class="fas fa-stop"></i>
+                            </button>
+                            <button onclick="shareChat()" class="btn btn-sm btn-outline-light" title="Export Chat" style="margin-left: 5px;">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                        <div class="header-user-info">
+                            <div class="widget-heading" id="assistant-title">AI Assistant</div>
+                            <div class="widget-subheading" id="assistant-status">Online & Ready</div>
+                        </div>
+                        <div class="avatar-icon-wrapper">
+                            <div class="avatar-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Content -->
+            <div class="app-main__outer">
+                <div class="app-main__inner">
+                    <div class="chat-wrapper">
+                        <div id="chat-container" class="chat-container">
+                            <div class="welcome-message">
+                                <div class="message ai-message">
+                                    <div class="ai-avatar">
+                                        <i class="fas fa-robot"></i>
+                                    </div>
+                                    <div class="message-bubble ai-bubble">
+                                        <div class="message-text">
+                                            Hello! I'm your Chartered ERP AI assistant. I can help you with vehicle registrations, user management, reports, and any data queries from your system.
+                                        </div>
+                                        <div class="message-time">Just now</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Input Section -->
+                        <div class="chat-input-section">
+                            <div class="suggestions-wrapper">
+                                <div class="suggestions" id="suggestions-container">
+                                    <div class="suggestion-item" onclick="setSuggestion(this)">
+                                        <i class="fas fa-car"></i>
+                                        <span>Show active vehicles with expired fitness certificates</span>
+                                    </div>
+                                    <div class="suggestion-item" onclick="setSuggestion(this)">
+                                        <i class="fas fa-certificate"></i>
+                                        <span>List insurance policies expiring in next 30 days</span>
+                                    </div>
+                                    <div class="suggestion-item" onclick="setSuggestion(this)">
+                                        <i class="fas fa-chart-line"></i>
+                                        <span>Count vehicles needing renewal certificates</span>
+                                    </div>
+                                    <div class="suggestion-item" onclick="setSuggestion(this)">
+                                        <i class="fas fa-users"></i>
+                                        <span>Find all active permits for commercial vehicles</span>
+                                    </div>
+                                </div>
+            </div>
+                            
+                            <div class="input-container">
+                                <div class="input-wrapper">
+                                    <input type="text" id="question-input" 
+                                           placeholder="Ask me anything about your ERP system..."
+                                           onkeypress="handleKeyPress(event)"
+                                           oninput="updateSuggestionsBasedOnInput()">
+                                    <button onclick="toggleVoiceInput()" id="voice-btn" class="btn btn-outline-secondary" title="Voice Input">
+                                        <i class="fas fa-microphone" id="voice-icon"></i>
+                                        <div class="voice-animation" id="voice-animation" style="display: none;"></div>
+                                    </button>
+                                    <button onclick="sendQuestion()" id="send-btn" class="btn btn-primary">
+                                        <i class="fas fa-paper-plane" id="btn-icon"></i>
+                                        <div class="spinner" id="btn-spinner"></div>
+                                    </button>
+                                </div>
+                                <div class="ai-disclaimer">
+                                    <i class="fas fa-info-circle"></i>
+                                    This is AI-powered and AI can make mistakes. Please verify results.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generate session ID for conversation context
+        const sessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        
+        // Voice recognition setup
+        let currentSuggestions = []; // Always holds latest suggestions (API or default)
+
+        let recognition = null;
+        let isListening = false;
+        let voiceResponsesEnabled = localStorage.getItem('voiceEnabled') !== 'false';
+        let currentUtterance = null;
+        let isSpeaking = false;
+        let currentLanguage = localStorage.getItem('selectedLanguage') || 'en';
+        
+        // Language translations
+        const translations = {
+            en: {
+                title: "Orbit AI Assistant",
+                subtitle: "AI Assistant",
+                status: "Online & Ready",
+                welcome: "Hello! I'm your Chartered ERP AI assistant...",
+                placeholder: "Ask me anything about your ERP system...",
+                disclaimer: "This is AI-powered and AI can make mistakes. Please verify results.",
+                suggestions: [
+                    { icon: "fas fa-car", text: "Show active vehicles with expired fitness certificates" },
+                    { icon: "fas fa-certificate", text: "List insurance policies expiring in next 30 days" },
+                    { icon: "fas fa-chart-line", text: "Count vehicles needing renewal certificates" },
+                    { icon: "fas fa-users", text: "Find all active permits for commercial vehicles" }
+                ]
+            },
+            hi: {
+                title: "ऑर्बिट AI सहायक",
+                subtitle: "AI सहायक",
+                status: "ऑनलाइन और तैयार",
+                welcome: "नमस्ते! मैं आपका चार्टर्ड ERP AI सहायक हूँ...",
+                placeholder: "अपने ERP सिस्टम के बारे में कुछ भी पूछें...",
+                disclaimer: "यह AI-संचालित है और AI गलतियाँ कर सकता है। कृपया परिणामों की जाँच करें।",
+                suggestions: [
+                    { icon: "fas fa-car", text: "सक्रिय वाहन दिखाएं जिनकी फिटनेस प्रमाणपत्र समाप्त हो गई है" },
+                    { icon: "fas fa-certificate", text: "अगले 30 दिनों में समाप्त होने वाली बीमा पॉलिसियों की सूची दें" },
+                    { icon: "fas fa-chart-line", text: "वाहनों की गिनती करें जिन्हें नवीकरण प्रमाणपत्र की आवश्यकता है" },
+                    { icon: "fas fa-users", text: "सभी सक्रिय वाणिज्यिक वाहनों के परमिट खोजें" }
+                ]
+            },
+            gu: {
+                title: "ઑર્બિટ AI સહાયક",
+                subtitle: "AI સહાયક",
+                status: "ઑનલાઇન અને તૈયાર",
+                welcome: "નમસ્કાર! હું તમારો ચાર્ટર્ડ ERP AI સહાયક છું...",
+                placeholder: "તમારા ERP સિસ્ટમ વિશે કાંઈ પણ પૂછો...",
+                disclaimer: "આ AI-સંચાલિત છે અને AI ગલતીઓ કરી શકે છે. કૃપયા પરિણામોની જાંચ કરો.",
+                suggestions: [
+                    { icon: "fas fa-car", text: "સમાપ્ત થયેલ ફિટનેસ સર્ટિફિકેટવાળા સક્રિય વાહનો બતાવો" },
+                    { icon: "fas fa-certificate", text: "આગામી 30 દિવસમાં સમાપ્ત થતી ઇન્શ્યોરન્સ પોલિસીઓની યાદી બતાવો" },
+                    { icon: "fas fa-chart-line", text: "પુનઃનવીકરણની જરૂરિયાતવાળા વાહનોની ગણતરી કરો" },
+                    { icon: "fas fa-users", text: "કમર્શિયલ વાહનો માટે બધા સક્રિય પરમિટ શોધો" }
+                ]
+            }
+        };
+
+        function renderSuggestions(language) {
+            const container = document.getElementById("suggestions-container");
+            container.innerHTML = ""; // Clear old suggestions
+
+            const langData = translations[language];
+            langData.suggestions.forEach(suggestion => {
+                const div = document.createElement("div");
+                div.className = "suggestion-item";
+                div.setAttribute("onclick", "setSuggestion(this)");
+
+                div.innerHTML = `
+                    <i class="${suggestion.icon}"></i>
+                    <span>${suggestion.text}</span>
+                `;
+
+                container.appendChild(div);
+            });
+        }
+
+
+        
+        // Helper functions for number conversion
+        function convertNumberToHindi(num) {
+            const hindiDigits = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+            return num.toString().replace(/[0-9]/g, (digit) => hindiDigits[parseInt(digit)]);
+        }
+        
+        function convertNumberToGujarati(num) {
+            const gujaratiDigits = ['૦', '૧', '૨', '૩', '૪', '૫', '૬', '૭', '૮', '૯'];
+            return num.toString().replace(/[0-9]/g, (digit) => gujaratiDigits[parseInt(digit)]);
+        }
+        
+        // Initialize voices when page loads
+        if ('speechSynthesis' in window) {
+            speechSynthesis.onvoiceschanged = function() {
+                console.log('Voices loaded:', speechSynthesis.getVoices().length);
+                // Log Hindi and Gujarati voices
+                const hindiVoices = speechSynthesis.getVoices().filter(v => v.lang.includes('hi'));
+                const gujaratiVoices = speechSynthesis.getVoices().filter(v => v.lang.includes('gu'));
+                console.log('Hindi voices:', hindiVoices.map(v => `${v.name} (${v.lang})`));
+                console.log('Gujarati voices:', gujaratiVoices.map(v => `${v.name} (${v.lang})`));
+            };
+        }
+        
+        // Initialize voice toggle state immediately
+        window.addEventListener('load', function() {
+            updateVoiceToggleUI();
+            initializeLanguage();
+            console.log('Voice enabled:', voiceResponsesEnabled);
+        });
+        
+        function initializeLanguage() {
+            const languageSelect = document.getElementById('language-select');
+            if (languageSelect) {
+                languageSelect.value = currentLanguage;
+                updateUILanguage();
+            }
+        }
+
+        function changeLanguage(language) {
+            currentLanguage = language;
+            localStorage.setItem('selectedLanguage', language);
+            
+            updateUILanguage(); // Updates titles, placeholders, etc.
+            renderSuggestions(language); // ✅ NEW: Updates suggestion buttons immediately
+            
+            // Update speech recognition language
+            if (recognition) {
+                recognition.lang = language === 'hi' ? 'hi-IN' : 
+                                language === 'gu' ? 'gu-IN' : 'en-US';
+            }
+
+            // Stop any current speech and update voice
+            stopSpeech();
+
+            // Log available voices for debugging
+            console.log(`Changed to ${language}, available voices:`, 
+                speechSynthesis.getVoices().filter(v => 
+                    v.lang.includes(language === 'hi' ? 'hi' : language === 'gu' ? 'gu' : 'en')
+                ).map(v => `${v.name} (${v.lang})`)
+            );
+        }
+
+        
+        // function changeLanguage(language) {
+        //     currentLanguage = language;
+        //     localStorage.setItem('selectedLanguage', language);
+        //     updateUILanguage();
+            
+        //     // Update speech recognition language
+        //     if (recognition) {
+        //         recognition.lang = language === 'hi' ? 'hi-IN' : 
+        //                          language === 'gu' ? 'gu-IN' : 'en-US';
+        //     }
+            
+        //     // Stop any current speech and update voice
+        //     stopSpeech();
+            
+        //     // Log available voices for debugging
+        //     console.log(`Changed to ${language}, available voices:`, 
+        //         speechSynthesis.getVoices().filter(v => 
+        //             v.lang.includes(language === 'hi' ? 'hi' : language === 'gu' ? 'gu' : 'en')
+        //         ).map(v => `${v.name} (${v.lang})`)
+        //     );
+        // }
+        
+        function updateUILanguage() {
+            const trans = translations[currentLanguage];
+            
+            // Update header
+            const title = document.querySelector('.headerTextClass h3');
+            if (title) title.textContent = trans.title;
+            
+            const assistantTitle = document.getElementById('assistant-title');
+            if (assistantTitle) assistantTitle.textContent = trans.subtitle;
+            
+            const assistantStatus = document.getElementById('assistant-status');
+            if (assistantStatus) assistantStatus.textContent = trans.status;
+            
+            // Update welcome message
+            const welcomeText = document.querySelector('.welcome-message .message-text');
+            if (welcomeText) welcomeText.textContent = trans.welcome;
+            
+            // Update input placeholder
+            const questionInput = document.getElementById('question-input');
+            if (questionInput) questionInput.placeholder = trans.placeholder;
+            
+            // Update disclaimer
+            const disclaimer = document.querySelector('.ai-disclaimer');
+            if (disclaimer) {
+                const icon = disclaimer.querySelector('i');
+                disclaimer.innerHTML = '';
+                disclaimer.appendChild(icon);
+                disclaimer.appendChild(document.createTextNode(' ' + trans.disclaimer));
+            }
+        }
+        
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'en-US';
+            
+            recognition.onstart = function() {
+                isListening = true;
+                document.getElementById('voice-icon').className = 'fas fa-stop';
+                document.getElementById('voice-animation').style.display = 'block';
+                document.getElementById('voice-btn').classList.add('btn-danger');
+                document.getElementById('voice-btn').classList.remove('btn-outline-secondary');
+            };
+            
+            recognition.onresult = function(event) {
+                const transcript = event.results[0][0].transcript;
+                document.getElementById('question-input').value = transcript;
+                sendQuestion();
+            };
+            
+            recognition.onend = function() {
+                isListening = false;
+                document.getElementById('voice-icon').className = 'fas fa-microphone';
+                document.getElementById('voice-animation').style.display = 'none';
+                document.getElementById('voice-btn').classList.remove('btn-danger');
+                document.getElementById('voice-btn').classList.add('btn-outline-secondary');
+            };
+            
+            recognition.onerror = function(event) {
+                console.log('Speech recognition error:', event.error);
+                isListening = false;
+                document.getElementById('voice-icon').className = 'fas fa-microphone';
+                document.getElementById('voice-animation').style.display = 'none';
+                document.getElementById('voice-btn').classList.remove('btn-danger');
+                document.getElementById('voice-btn').classList.add('btn-outline-secondary');
+            };
+        }
+        
+        function toggleVoiceInput() {
+            if (!recognition) {
+                alert('Voice recognition not supported in this browser');
+                return;
+            }
+            
+            if (isListening) {
+                recognition.stop();
+            } else {
+                recognition.start();
+            }
+        }
+        
+        function toggleVoiceResponses() {
+            voiceResponsesEnabled = !voiceResponsesEnabled;
+            localStorage.setItem('voiceEnabled', voiceResponsesEnabled);
+            updateVoiceToggleUI();
+            
+            if (!voiceResponsesEnabled) {
+                stopSpeech();
+            }
+        }
+        
+        function updateVoiceToggleUI() {
+            const icon = document.getElementById('voice-toggle-icon');
+            const btn = document.getElementById('voice-toggle');
+            
+            if (voiceResponsesEnabled) {
+                icon.className = 'fas fa-volume-up';
+                btn.title = 'Disable Voice Responses';
+                btn.classList.remove('btn-outline-danger');
+                btn.classList.add('btn-outline-light');
+            } else {
+                icon.className = 'fas fa-volume-mute';
+                btn.title = 'Enable Voice Responses';
+                btn.classList.remove('btn-outline-light');
+                btn.classList.add('btn-outline-danger');
+            }
+        }
+
+        function stopSpeech() {
+            // Stop SpeechSynthesis
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+            }
+            if (currentUtterance) {
+                currentUtterance = null;
+            }
+
+            // Stop gTTS audio
+            // if (currentAudio) {
+            //     currentAudio.pause();
+            //     currentAudio.currentTime = 0;
+            //     currentAudio = null;
+            // }
+
+            isSpeaking = false;
+            const stopBtn = document.getElementById('voice-stop');
+            if (stopBtn) stopBtn.style.display = 'none';
+        }
+
+        
+        function getVoiceForLanguage(lang = 'en') {
+            const voices = speechSynthesis.getVoices();
+            
+            if (lang === 'hi') {
+                return voices.find(voice => 
+                    voice.lang === 'hi-IN' || voice.lang === 'hi'
+                ) || voices.find(voice => 
+                    voice.name.toLowerCase().includes('hindi') ||
+                    voice.name.toLowerCase().includes('kalpana') ||
+                    voice.name.toLowerCase().includes('hemant')
+                ) || voices.find(voice => voice.lang === 'en-IN');
+            }
+            
+            if (lang === 'gu') {
+                return voices.find(voice => 
+                    voice.lang === 'gu-IN' || voice.lang === 'gu'
+                ) || voices.find(voice => 
+                    voice.name.toLowerCase().includes('gujarati') ||
+                    voice.name.toLowerCase().includes('dhwani')
+                ) || voices.find(voice => voice.lang === 'en-IN');
+            }
+            
+            return voices.find(voice => 
+                voice.lang === 'en-US' || voice.lang === 'en-GB'
+            ) || voices[0];
+        }
+        
+  
+        
+        // function speakText(text, language = 'en') {
+        //     if (!('speechSynthesis' in window) || !voiceResponsesEnabled) {
+        //         return;
+        //     }
+            
+        //     stopSpeech();
+            
+        //     let cleanText = text;
+            
+        //     // Language-specific text cleaning
+        //     if (language === 'hi') {
+        //         cleanText = text.replace(/[₹]/g, 'रुपये')
+        //                        .replace(/\d+/g, (match) => convertNumberToHindi(match))
+        //                        .replace(/\n/g, '. ')
+        //                        .replace(/[\*\#\`]/g, '')
+        //                        .trim();
+        //     } else if (language === 'gu') {
+        //         cleanText = text.replace(/[₹]/g, 'રૂપિયા')
+        //                        .replace(/\d+/g, (match) => convertNumberToGujarati(match))
+        //                        .replace(/\n/g, '. ')
+        //                        .replace(/[\*\#\`]/g, '')
+        //                        .trim();
+        //     } else {
+        //         cleanText = text.replace(/[₹]/g, 'rupees')
+        //                        .replace(/\d{4}-\d{2}-\d{2}/g, (match) => {
+        //                            const [year, month, day] = match.split('-');
+        //                            return `${day}-${month}-${year}`;
+        //                        })
+        //                        .replace(/\d+/g, (match) => match.replace(/,/g, ''))
+        //                        .replace(/\n/g, '. ')
+        //                        .replace(/[\*\#\`]/g, '')
+        //                        .trim();
+        //     }
+            
+        //     if (!cleanText) return;
+            
+        //     currentUtterance = new SpeechSynthesisUtterance(cleanText);
+            
+        //     const selectedVoice = getVoiceForLanguage(language);
+        //     if (selectedVoice) {
+        //         currentUtterance.voice = selectedVoice;
+        //         currentUtterance.lang = selectedVoice.lang;
+        //     } else {
+        //         // Set language even if no specific voice found
+        //         currentUtterance.lang = language === 'hi' ? 'hi-IN' : 
+        //                                language === 'gu' ? 'gu-IN' : 'en-US';
+        //     }
+            
+        //     currentUtterance.rate = language === 'en' ? 0.9 : 0.7;
+        //     currentUtterance.pitch = language === 'en' ? 1.1 : 1.0;
+        //     currentUtterance.volume = 0.9;
+            
+        //     // Event handlers
+        //     currentUtterance.onstart = function() {
+        //         console.log('Speech started');
+        //         isSpeaking = true;
+        //         document.getElementById('voice-stop').style.display = 'inline-block';
+        //     };
+            
+        //     currentUtterance.onend = function() {
+        //         isSpeaking = false;
+        //         currentUtterance = null;
+        //         const stopBtn = document.getElementById('voice-stop');
+        //         if (stopBtn) stopBtn.style.display = 'none';
+        //     };
+            
+        //     currentUtterance.onerror = function(event) {
+        //         console.log('Speech error:', event.error);
+        //         isSpeaking = false;
+        //         currentUtterance = null;
+        //         document.getElementById('voice-stop').style.display = 'none';
+        //     };
+            
+        //     speechSynthesis.speak(currentUtterance);
+        // }
+
+        let currentAudio = null;
+
+        async function speakText(text, language = 'en') {
+            if (!voiceResponsesEnabled) return;
+
+            stopSpeech(); // stop ongoing speech/audio
+
+            // ---------------- ENGLISH → Browser TTS ----------------
+            if (language === 'en') {
+                if (!('speechSynthesis' in window)) return;
+
+                currentUtterance = new SpeechSynthesisUtterance(text);
+                const selectedVoice = getVoiceForLanguage(language);
+
+                if (selectedVoice) {
+                    currentUtterance.voice = selectedVoice;
+                    currentUtterance.lang = selectedVoice.lang;
+                } else {
+                    currentUtterance.lang = "en-US";
+                }
+
+                currentUtterance.rate = 0.9;
+                currentUtterance.pitch = 1.1;
+                currentUtterance.volume = 0.9;
+
+                currentUtterance.onstart = () => {
+                    console.log("Speech started");
+                    isSpeaking = true;
+                    document.getElementById('voice-stop').style.display = 'inline-block';
+                };
+                currentUtterance.onend = () => {
+                    console.log("Speech ended");
+                    isSpeaking = false;
+                    currentUtterance = null;
+                    document.getElementById('voice-stop').style.display = 'none';
+                };
+
+                speechSynthesis.speak(currentUtterance);
+                return;
+            }
+
+            // ---------------- HINDI / GUJARATI → gTTS Backend ----------------
+            try {
+                const response = await fetch("/tts", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ text, lang: language })
+                });
+
+                if (!response.ok) throw new Error("TTS API failed");
+
+                const blob = await response.blob();
+                const url = URL.createObjectURL(blob);
+
+                currentAudio = new Audio(url);
+                currentAudio.play();
+
+                // UI updates
+                isSpeaking = true;
+                document.getElementById('voice-stop').style.display = 'inline-block';
+
+                currentAudio.onended = () => {
+                    isSpeaking = false;
+                    currentAudio = null;
+                    document.getElementById('voice-stop').style.display = 'none';
+                };
+            } catch (err) {
+                console.error("TTS error:", err);
+                alert("Could not generate Hindi/Gujarati speech");
+            }
+        }
+
+
+
+
+        
+        
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendQuestion();
+            }
+        }
+
+        function setSuggestion(element) {
+            document.getElementById('question-input').value = element.querySelector('span').textContent;
+        }
+
+        function sendQuestion() {
+            const questionInput = document.getElementById('question-input');
+            const question = questionInput.value.trim();
+            
+            if (!question) return;
+            
+            const sendBtn = document.getElementById('send-btn');
+            if (sendBtn.disabled) return;
+            
+            toggleLoading(true);
+            addMessage('user', question);
+            questionInput.value = '';
+            
+            fetch('/chat', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({question: question, sessionId: sessionId, language: currentLanguage})
+            })
+            .then(response => {
+                if (!response.ok) throw new Error('Network response was not ok');
+                return response.json();
+            })
+            .then(data => {
+                const responseData = {
+                    answer: data.aiOverview || 'No response available',
+                    sqlQuery: data.sqlQuery || '',
+                    tableData: data.tableData || [],
+                    count: data.tableData ? data.tableData.length : 0,
+                    hasQuery: !!data.sqlQuery,
+                    hasData: data.tableData && data.tableData.length > 0,
+                    question: question
+                };
+                addMessageWithButtons('ai', responseData);
+                
+                if (responseData.answer) {
+                    setTimeout(() => speakText(responseData.answer, currentLanguage), 500);
+                }
+                
+                if (data.followUpQuestions && data.followUpQuestions.length > 0) {
+                    updateRecommendations(data.followUpQuestions);
+                }
+            })
+            .catch(error => {
+                addMessage('ai', 'Sorry, there was an error connecting to the server.');
+                console.error('Error:', error);
+            })
+            .finally(() => {
+                toggleLoading(false);
+            });
+        }
+        
+        function addMessage(sender, message) {
+            const container = document.getElementById('chat-container');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            
+            const timestamp = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            
+            if (sender === 'user') {
+                messageDiv.innerHTML = `
+                    <div class="message-bubble user-bubble">
+                        <div class="message-text">${message}</div>
+                        <div class="message-time">${timestamp}</div>
+                    </div>
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="ai-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-bubble ai-bubble">
+                        <div class="message-text">${message}</div>
+                        <div class="message-time">${timestamp}</div>
+                    </div>
+                `;
+            }
+            
+            container.appendChild(messageDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function addMessageWithButtons(sender, responseData) {
+            const container = document.getElementById('chat-container');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            
+            const timestamp = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            let buttonsHtml = '';
+            
+            if (responseData.hasQuery || responseData.hasData) {
+                const tableDataAttr = responseData.tableData ? `data-table='${JSON.stringify(responseData.tableData).replace(/'/g, '&apos;')}' data-count='${responseData.count}' data-sql='${encodeURIComponent(responseData.sqlQuery || '')}'` : '';
+                buttonsHtml = `
+                    <div class="action-buttons">
+                        ${responseData.hasQuery ? '<button class="btn btn-outline-primary btn-sm action-btn" onclick="showQuery(this)"><i class="fas fa-code"></i> Show Query</button>' : ''}
+                        ${responseData.hasData && responseData.count > 0 ? `<button class="btn btn-outline-primary btn-sm action-btn" onclick="showTable(this)" ${tableDataAttr}><i class="fas fa-table"></i> Show Table (${responseData.count})</button>` : ''}
+                        ${responseData.hasData && responseData.count > 0 ? `<button class="btn btn-outline-info btn-sm action-btn" onclick="showSmartChart(this)" ${tableDataAttr}><i class="fas fa-chart-bar"></i> Visualize</button>` : ''}
+                        ${responseData.hasData && responseData.count > 0 ? `
+                            <div class="btn-group">
+                                <button class="btn btn-outline-success btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" ${tableDataAttr}>
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#" onclick="downloadJson(this.closest('.btn-group').querySelector('button')); return false;"><i class="fas fa-file-code"></i> JSON</a></li>
+                                    <li><a class="dropdown-item" href="#" onclick="downloadCsv(this.closest('.btn-group').querySelector('button')); return false;"><i class="fas fa-file-csv"></i> CSV</a></li>
+                                    <li><a class="dropdown-item" href="#" onclick="downloadExcel(this.closest('.btn-group').querySelector('button')); return false;"><i class="fas fa-file-excel"></i> Excel</a></li>
+                                    <li><a class="dropdown-item" href="#" onclick="downloadPdf(this.closest('.btn-group').querySelector('button')); return false;"><i class="fas fa-file-pdf"></i> PDF</a></li>
+                                </ul>
+                            </div>` : ''}
+                    </div>
+                `;
+            }
+            
+            messageDiv.innerHTML = `
+                <div class="ai-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-bubble ai-bubble" data-question="${responseData.question || ''}">
+                    <div class="message-text">${responseData.answer}</div>
+                    <div class="message-time">${timestamp}</div>
+                    ${buttonsHtml}
+                    <div class="response-actions">
+                        <button class="action-btn-small" onclick="copyResponse(this)" title="Copy response">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <button class="action-btn-small" onclick="toggleVoiceForResponse(this)" title="Read aloud / Stop">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <button class="action-btn-small" onclick="regenerateResponse(this)" title="Regenerate response">
+                            <i class="fas fa-redo"></i>
+
+                        <button class="action-btn-small" onclick="shareChat()" title="Share chat as PDF">
+                            <i class="fas fa-share"></i>
+                        </button>
+                    </div>
+                    <div class="query-details" style="display: none;">
+                        <pre><code>${responseData.sqlQuery || ''}</code></pre>
+                    </div>
+                </div>
+            `;
+            
+            container.appendChild(messageDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function downloadPdf(button) {
+            const tableDataStr = button.getAttribute('data-table');
+            const tableData = tableDataStr ? JSON.parse(tableDataStr.replace(/&apos;/g, "'")) : [];
+            if (!tableData.length) return;
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            // Add table headers
+            const headers = [Object.keys(tableData[0])];
+            const rows = tableData.map(row => Object.values(row));
+
+            // AutoTable plugin (recommended)
+            doc.autoTable({
+                head: headers,
+                body: rows,
+                startY: 20,
+            });
+
+            doc.save('table_data.pdf');
+        }
+
+
+        function showQuery(button) {
+            const queryDetails = button.closest('.message-bubble').querySelector('.query-details');
+            if (queryDetails.style.display === 'none' || queryDetails.style.display === '') {
+                queryDetails.style.display = 'block';
+                button.innerHTML = '<i class="fas fa-code"></i> Hide Query';
+            } else {
+                queryDetails.style.display = 'none';
+                button.innerHTML = '<i class="fas fa-code"></i> Show Query';
+            }
+        }
+
+        function showTable(button) {
+            const messageBubble = button.closest('.message');
+            if (!messageBubble) return;
+
+            const actionButtons = messageBubble.querySelector('.action-buttons');
+            let tableContainer = messageBubble.querySelector('.table-container');
+
+            if (!tableContainer) {
+                const tableDataStr = button.getAttribute('data-table');
+                const tableData = tableDataStr ? JSON.parse(tableDataStr.replace(/&apos;/g, "'")) : [];
+
+                tableContainer = document.createElement('div');
+                tableContainer.className = 'table-container enhanced-table-container';
+                tableContainer.style.marginTop = "15px";
+                tableContainer.style.overflowX = "auto";   // ✅ horizontal scroll
+                tableContainer.style.overflowY = "auto";   // ✅ vertical scroll
+                tableContainer.style.maxWidth = "100%";   // ✅ restrict to parent width
+                tableContainer.style.maxHeight = "300px"; // ✅ limit height, scrollbar will appear
+
+                if (tableData.length > 0) {
+                    const table = document.createElement('table');
+                    table.className = 'table table-bordered table-striped table-sm';
+                    table.style.whiteSpace = "nowrap";   // ✅ keep columns in one line
+                    table.style.width = "100%";          // ✅ full width
+
+                    // Header
+                    const thead = document.createElement('thead');
+                    const headerRow = document.createElement('tr');
+                    Object.keys(tableData[0]).forEach(col => {
+                        const th = document.createElement('th');
+                        th.innerText = col;
+                        headerRow.appendChild(th);
+                    });
+                    thead.appendChild(headerRow);
+                    table.appendChild(thead);
+
+                    // Body
+                    const tbody = document.createElement('tbody');
+                    tableData.forEach(row => {
+                        const tr = document.createElement('tr');
+                        Object.values(row).forEach(val => {
+                            const td = document.createElement('td');
+                            td.innerText = val;
+                            tr.appendChild(td);
+                        });
+                        tbody.appendChild(tr);
+                    });
+                    table.appendChild(tbody);
+                    tableContainer.appendChild(table);
+                } else {
+                    tableContainer.innerHTML = '<p class="no-data">No data available to display.</p>';
+                }
+
+                if (actionButtons && actionButtons.parentNode) {
+                    actionButtons.parentNode.insertBefore(tableContainer, actionButtons.nextSibling);
+                } else {
+                    messageBubble.appendChild(tableContainer);
+                }
+
+                button.innerHTML = '<i class="fas fa-table"></i> Hide Table';
+            } else {
+                if (tableContainer.style.display === 'none') {
+                    tableContainer.style.display = 'block';
+                    button.innerHTML = '<i class="fas fa-table"></i> Hide Table';
+                } else {
+                    tableContainer.style.display = 'none';
+                    button.innerHTML = `<i class="fas fa-table"></i> Show Table (${button.getAttribute('data-count')})`;
+                }
+            }
+        }
+
+
+        
+        // fallback table renderer if enhancer missing
+        function renderRawTable(container, data) {
+            const table = document.createElement('table');
+            table.className = 'table table-bordered table-sm';
+
+            // headers
+            const thead = document.createElement('thead');
+            const headerRow = document.createElement('tr');
+            Object.keys(data[0]).forEach(key => {
+                const th = document.createElement('th');
+                th.textContent = key;
+                headerRow.appendChild(th);
+            });
+            thead.appendChild(headerRow);
+            table.appendChild(thead);
+
+            // rows
+            const tbody = document.createElement('tbody');
+            data.forEach(row => {
+                const tr = document.createElement('tr');
+                Object.values(row).forEach(val => {
+                    const td = document.createElement('td');
+                    td.textContent = val;
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+            table.appendChild(tbody);
+
+            container.appendChild(table);
+        }
+
+        function formatDateValue(value) {
+            if (!value) return '-';
+            const dateRegex = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}.*)?$/;
+            if (dateRegex.test(value)) {
+                const date = new Date(value);
+                return date.toLocaleDateString('en-GB');
+            }
+            return value;
+        }
+        
+        function createTable(data) {
+            if (!data || data.length === 0) return document.createElement('div');
+            
+            const table = document.createElement('table');
+            table.className = 'table table-striped';
+            
+            const thead = document.createElement('thead');
+            const headerRow = document.createElement('tr');
+            Object.keys(data[0]).forEach(key => {
+                const th = document.createElement('th');
+                th.style.fontWeight = 'bold';
+                th.style.backgroundColor = '#f8f9fa';
+                th.style.padding = '12px';
+                th.style.borderBottom = '2px solid #dee2e6';
+                
+                const formattedHeader = formatColumnHeader(key);
+                th.textContent = formattedHeader;
+                headerRow.appendChild(th);
+            });
+            thead.appendChild(headerRow);
+            table.appendChild(thead);
+            
+            const tbody = document.createElement('tbody');
+            data.forEach(row => {
+                const tr = document.createElement('tr');
+                Object.values(row).forEach(value => {
+                    const td = document.createElement('td');
+                    td.textContent = formatDateValue(value);
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+            table.appendChild(tbody);
+            
+            return table;
+        }
+        
+        function formatColumnHeader(columnName) {
+            return columnName
+                .replace(/_/g, ' ')
+                .replace(/([A-Z])/g, ' $1')
+                .trim()
+                .split(' ')
+                .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+                .join(' ');
+        }
+        
+        function downloadJson(button) {
+            const tableDataStr = button.getAttribute('data-table');
+            if (!tableDataStr) return;
+            
+            const tableData = JSON.parse(tableDataStr.replace(/&apos;/g, "'"));
+            const jsonStr = JSON.stringify(tableData, null, 2);
+            downloadFile(jsonStr, 'application/json', 'json');
+        }
+        
+        function downloadCsv(button) {
+            const tableDataStr = button.getAttribute('data-table');
+            if (!tableDataStr) return;
+            
+            const tableData = JSON.parse(tableDataStr.replace(/&apos;/g, "'"));
+            if (!tableData.length) return;
+            
+            const headers = Object.keys(tableData[0]).join(',');
+            const rows = tableData.map(row => Object.values(row).join(','));
+            const csvContent = [headers, ...rows].join('\n');
+            downloadFile(csvContent, 'text/csv', 'csv');
+        }
+        
+        function downloadExcel(button) {
+            const tableDataStr = button.getAttribute('data-table');
+            if (!tableDataStr) return;
+            
+            const tableData = JSON.parse(tableDataStr.replace(/&apos;/g, "'"));
+            if (!tableData.length) return;
+            
+            const headers = Object.keys(tableData[0]).join('\t');
+            const rows = tableData.map(row => Object.values(row).join('\t'));
+            const tsvContent = [headers, ...rows].join('\n');
+            downloadFile(tsvContent, 'application/vnd.ms-excel', 'xls');
+        }
+        
+        function downloadFile(content, mimeType, extension) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `orbit_ai_data_${new Date().toISOString().slice(0,19).replace(/:/g, '-')}.${extension}`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+        
+        function toggleLoading(isLoading) {
+            const sendBtn = document.getElementById('send-btn');
+            const btnIcon = document.getElementById('btn-icon');
+            const btnSpinner = document.getElementById('btn-spinner');
+            const questionInput = document.getElementById('question-input');
+            
+            if (isLoading) {
+                sendBtn.disabled = true;
+                questionInput.disabled = true;
+                btnIcon.style.display = 'none';
+                btnSpinner.style.display = 'block';
+            } else {
+                sendBtn.disabled = false;
+                questionInput.disabled = false;
+                btnIcon.style.display = 'block';
+                btnSpinner.style.display = 'none';
+            }
+        }
+        
+        function updateRecommendations(recommendations) {
+            const container = document.getElementById('suggestions-container');
+            container.innerHTML = '';
+            
+            const icons = ['fas fa-search', 'fas fa-file-alt', 'fas fa-chart-bar', 'fas fa-list'];
+            
+            recommendations.forEach((rec, index) => {
+                const suggestionDiv = document.createElement('div');
+                suggestionDiv.className = 'suggestion-item recommended';
+                suggestionDiv.onclick = () => setSuggestion(suggestionDiv);
+                suggestionDiv.style.animationDelay = `${index * 0.1}s`;
+                
+                suggestionDiv.innerHTML = `
+                    <i class="${icons[index % icons.length]}"></i>
+                    <span>${rec}</span>
+                `;
+                
+                container.appendChild(suggestionDiv);
+            });
+        }
+        
+        let inputTimeout;
+        function updateSuggestionsBasedOnInput() {
+            const questionInput = document.getElementById('question-input');
+            const currentValue = questionInput.value.trim();
+            
+            clearTimeout(inputTimeout);
+            
+            if (currentValue.length > 3) {
+                inputTimeout = setTimeout(() => {
+                    fetch('/recommendations', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({question: currentValue})
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.recommendations && data.recommendations.length > 0) {
+                            updateRecommendations(data.recommendations);
+                        }
+                    })
+                    .catch(error => {
+                        console.log('Could not load contextual suggestions:', error);
+                    });
+                }, 500);
+            }
+        }
+        
+        function showSmartChart(button) {
+            const messageBubble = button.closest('.message-bubble');
+            let chartContainer = messageBubble.querySelector('.chart-container');
+            
+            const tableDataStr = button.getAttribute('data-table');
+            const tableData = tableDataStr ? JSON.parse(tableDataStr.replace(/&apos;/g, "'")) : [];
+            
+            if (!tableData.length) return;
+            
+            if (!chartContainer) {
+                chartContainer = document.createElement('div');
+                chartContainer.className = 'chart-container';
+                chartContainer.style.cssText = 'margin-top: 15px; max-width: 600px; height: 400px;';
+                messageBubble.appendChild(chartContainer);
+                
+                const canvas = document.createElement('canvas');
+                chartContainer.appendChild(canvas);
+                
+                const smartChartType = selectBestChartType(tableData);
+                createChart(canvas, tableData, smartChartType);
+                
+                button.innerHTML = '<i class="fas fa-eye-slash"></i> Hide Chart';
+            } else {
+                if (chartContainer.style.display === 'none') {
+                    chartContainer.style.display = 'block';
+                    button.innerHTML = '<i class="fas fa-eye-slash"></i> Hide Chart';
+                } else {
+                    chartContainer.style.display = 'none';
+                    button.innerHTML = '<i class="fas fa-chart-bar"></i> Visualize';
+                }
+            }
+        }
+        
+        function selectBestChartType(data) {
+            if (!data || data.length === 0) return 'bar';
+            
+            const firstRow = data[0];
+            const columns = Object.keys(firstRow);
+            const numericColumns = columns.filter(col => 
+                data.some(row => !isNaN(parseFloat(row[col])) && isFinite(row[col]))
+            );
+            const textColumns = columns.filter(col => !numericColumns.includes(col));
+            
+            // For count queries with categories
+            if (data.length <= 10 && textColumns.length > 0 && numericColumns.length > 0) {
+                const uniqueCategories = new Set(data.map(row => row[textColumns[0]])).size;
+                if (uniqueCategories <= 6) {
+                    return 'doughnut'; // Better than pie for small categories
+                }
+                return 'bar';
+            }
+            
+            // For time series data
+            const dateColumns = columns.filter(col => 
+                col.toLowerCase().includes('date') || col.toLowerCase().includes('time')
+            );
+            if (dateColumns.length > 0 && data.length > 3) {
+                return 'line';
+            }
+            
+            // For single value results (like total counts)
+            if (data.length === 1 && numericColumns.length === 1) {
+                return 'doughnut';
+            }
+            
+            // For comparison data
+            if (data.length > 1 && data.length <= 15 && textColumns.length > 0) {
+                return 'bar';
+            }
+            
+            // For large datasets
+            if (data.length > 15) {
+                return 'line';
+            }
+            
+            // Default
+            return 'bar';
+        }
+        
+
+        
+        // Response action functions
+        function copyResponse(button) {
+            const messageText = button.closest('.message-bubble').querySelector('.message-text').textContent;
+            navigator.clipboard.writeText(messageText).then(() => {
+                const icon = button.querySelector('i');
+                icon.className = 'fas fa-check';
+                setTimeout(() => {
+                    icon.className = 'fas fa-copy';
+                }, 1000);
+            });
+        }
+        
+        let currentResponseUtterance = null;
+        
+        function toggleVoiceForResponse(button) {
+            const messageText = button.closest('.message-bubble').querySelector('.message-text').textContent;
+            const icon = button.querySelector('i');
+            
+            if (currentResponseUtterance && speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+                currentResponseUtterance = null;
+                icon.className = 'fas fa-volume-up';
+                button.title = 'Read aloud';
+            } else {
+                if (currentResponseUtterance) {
+                    speechSynthesis.cancel();
+                }
+                
+                // Use speakText function for consistency
+                speakText(messageText, currentLanguage);
+                
+                // Update button state
+                icon.className = 'fas fa-stop';
+                button.title = 'Stop reading';
+                
+                // Reset button when speech ends
+                setTimeout(() => {
+                    if (!speechSynthesis.speaking) {
+                        icon.className = 'fas fa-volume-up';
+                        button.title = 'Read aloud';
+                    }
+                }, 2000);
+                return;
+                
+
+            }
+        }
+        
+        function regenerateResponse(button) {
+            const messageBubble = button.closest('.message-bubble');
+            const messageDiv = button.closest('.message');
+            const questionText = messageBubble.getAttribute('data-question') || 'Please regenerate the last response';
+            
+            // Add regenerating indicator
+            const icon = button.querySelector('i');
+            icon.className = 'fas fa-spinner fa-spin';
+            button.disabled = true;
+            
+            fetch('/chat', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({question: questionText, sessionId: sessionId, language: currentLanguage})
+            })
+            .then(response => response.json())
+            .then(data => {
+                const responseData = {
+                    answer: data.aiOverview || 'No response available',
+                    sqlQuery: data.sqlQuery || '',
+                    tableData: data.tableData || [],
+                    count: data.tableData ? data.tableData.length : 0,
+                    hasQuery: !!data.sqlQuery,
+                    hasData: data.tableData && data.tableData.length > 0
+                };
+                
+                // Update the message content
+                messageBubble.querySelector('.message-text').textContent = responseData.answer;
+                messageBubble.setAttribute('data-question', questionText);
+                
+                // Speak if voice is enabled
+                if (voiceResponsesEnabled && responseData.answer) {
+                    setTimeout(() => speakText(responseData.answer), 500);
+                }
+            })
+            .catch(error => {
+                console.error('Error regenerating response:', error);
+            })
+            .finally(() => {
+                icon.className = 'fas fa-redo';
+                button.disabled = false;
+            });
+        }
+        
+
+        function shareChat() {
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF();
+            
+            // Header
+            pdf.setFontSize(16);
+            pdf.setFont(undefined, 'bold');
+            pdf.text('Orbit AI - Chartered ERP Assistant', 20, 20);
+            
+            pdf.setFontSize(10);
+            pdf.setFont(undefined, 'normal');
+            pdf.text(`Chat Export - ${new Date().toLocaleString()}`, 20, 30);
+            
+            let yPosition = 50;
+            const pageHeight = pdf.internal.pageSize.height;
+            const margin = 20;
+            const maxWidth = 170;
+            
+            const chatContainer = document.getElementById('chat-container');
+            const messages = chatContainer.querySelectorAll('.message');
+            
+            messages.forEach(message => {
+                const isUser = message.classList.contains('user-message');
+                const text = message.querySelector('.message-text').textContent;
+                const time = message.querySelector('.message-time').textContent;
+                
+                // Check if we need a new page
+                if (yPosition > pageHeight - 40) {
+                    pdf.addPage();
+                    yPosition = 20;
+                }
+                
+                // Message header
+                pdf.setFontSize(10);
+                pdf.setFont(undefined, 'bold');
+                const sender = isUser ? 'User' : 'Chartered ERP AI Powered';
+                pdf.text(`${sender} - ${time}`, margin, yPosition);
+                yPosition += 8;
+                
+                // Message content
+                pdf.setFont(undefined, 'normal');
+                pdf.setFontSize(9);
+                
+                // Split long text into multiple lines
+                const lines = pdf.splitTextToSize(text, maxWidth);
+                
+                // Add background color for AI messages
+                if (!isUser) {
+                    pdf.setFillColor(245, 245, 245);
+                    pdf.rect(margin - 2, yPosition - 5, maxWidth + 4, lines.length * 5 + 6, 'F');
+                }
+                
+                pdf.text(lines, margin, yPosition);
+                yPosition += lines.length * 5 + 15;
+            });
+            
+            // Footer on last page
+            if (yPosition > pageHeight - 30) {
+                pdf.addPage();
+                yPosition = pageHeight - 20;
+            } else {
+                yPosition = pageHeight - 20;
+            }
+            
+            pdf.setFontSize(8);
+            pdf.setFont(undefined, 'italic');
+            pdf.text('Created and managed by JVS Group', margin, yPosition);
+            
+            // Save PDF
+            pdf.save(`orbit_ai_chat_${new Date().toISOString().slice(0,19).replace(/:/g, '-')}.pdf`);
+        }
+        
+        function createChart(canvas, data, type) {
+            const ctx = canvas.getContext('2d');
+            
+            const columns = Object.keys(data[0]);
+            const numericColumns = columns.filter(col => 
+                data.some(row => !isNaN(parseFloat(row[col])) && isFinite(row[col]))
+            );
+            const textColumns = columns.filter(col => !numericColumns.includes(col));
+            
+            let labels, values, label;
+            
+            if (numericColumns.length > 0 && textColumns.length > 0) {
+                labels = data.slice(0, 10).map(row => row[textColumns[0]]);
+                values = data.slice(0, 10).map(row => parseFloat(row[numericColumns[0]]) || 0);
+                label = numericColumns[0].replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+            } else if (numericColumns.length > 1) {
+                labels = data.slice(0, 10).map(row => row[numericColumns[0]]);
+                values = data.slice(0, 10).map(row => parseFloat(row[numericColumns[1]]) || 0);
+                label = numericColumns[1].replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+            } else {
+                const counts = {};
+                data.forEach(row => {
+                    const key = row[columns[0]];
+                    counts[key] = (counts[key] || 0) + 1;
+                });
+                labels = Object.keys(counts).slice(0, 10);
+                values = Object.values(counts).slice(0, 10);
+                label = 'Count';
+            }
+            
+            const colors = [
+                '#4F46E5', '#06B6D4', '#10B981', '#F59E0B', '#EF4444',
+                '#8B5CF6', '#EC4899', '#6B7280', '#84CC16', '#F97316'
+            ];
+            
+            const chartConfig = {
+                type: type,
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: label,
+                        data: values,
+                        backgroundColor: type === 'doughnut' || type === 'pie' ? colors : colors[0],
+                        borderColor: type === 'line' ? colors[0] : '#ffffff',
+                        borderWidth: type === 'doughnut' ? 2 : 1,
+                        fill: type === 'line' ? false : undefined,
+                        tension: type === 'line' ? 0.4 : undefined
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: type === 'doughnut' || type === 'pie',
+                            position: 'bottom'
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0,0,0,0.8)',
+                            titleColor: '#ffffff',
+                            bodyColor: '#ffffff'
+                        }
+                    },
+                    scales: type !== 'doughnut' && type !== 'pie' ? {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0,0,0,0.1)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    } : {}
+                }
+            };
+            
+            new Chart(ctx, chartConfig);
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+    .dropdown-menu { z-index: 9999 !important; }
+    .btn-group { position: relative; }
+    
+    .input-wrapper {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+    
+    #voice-btn {
+        min-width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+    
+    #voice-btn:hover {
+        transform: scale(1.05);
+    }
+    
+    .voice-animation {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border: 2px solid #dc3545;
+        border-radius: 50%;
+        animation: pulse 1.5s infinite;
+    }
+    
+    @keyframes pulse {
+        0% {
+            transform: scale(0.8);
+            opacity: 1;
+        }
+        50% {
+            transform: scale(1.2);
+            opacity: 0.5;
+        }
+        100% {
+            transform: scale(0.8);
+            opacity: 1;
+        }
+    }
+    
+    #question-input {
+        flex: 1;
+    }
+    
+    .voice-controls {
+        margin-right: 15px;
+    }
+    
+    .voice-controls button {
+        border: 1px solid rgba(255,255,255,0.3);
+        transition: all 0.3s ease;
+    }
+    
+    .voice-controls button:hover {
+        background-color: rgba(255,255,255,0.1);
+        transform: scale(1.05);
+    }
+    
+    .response-actions {
+        display: flex;
+        gap: 5px;
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(0,0,0,0.1);
+    }
+    
+    .action-btn-small {
+        background: none;
+        border: 1px solid rgba(0,0,0,0.2);
+        border-radius: 4px;
+        padding: 4px 6px;
+        cursor: pointer;
+        color: #666;
+        font-size: 12px;
+        transition: all 0.2s ease;
+        min-width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .action-btn-small:hover {
+        background-color: rgba(0,0,0,0.05);
+        color: #333;
+        transform: scale(1.05);
+    }
+    
+    .action-btn-small:active {
+        transform: scale(0.95);
+    }
+    
+    .action-btn-small i {
+        font-size: 11px;
+    }
+    
+    .action-btn-small[onclick*="good"]:hover {
+        color: #28a745;
+        border-color: #28a745;
+    }
+    
+    .action-btn-small[onclick*="bad"]:hover {
+        color: #dc3545;
+        border-color: #dc3545;
+    }
+    
+    /* Enhanced Table Styling */
+    .table-container {
+        margin-top: 15px;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .table thead th {
+        font-weight: bold !important;
+        background-color: #f8f9fa !important;
+        color: #495057 !important;
+        padding: 12px 15px !important;
+        border-bottom: 2px solid #dee2e6 !important;
+        text-transform: none !important;
+        letter-spacing: 0.5px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+    
+    .table tbody td {
+        padding: 10px 15px;
+        vertical-align: middle;
+        border-top: 1px solid #dee2e6;
+        color: #495057;
+    }
+    
+    .table tbody tr:hover {
+        background-color: rgba(0,123,255,0.05);
+        transition: background-color 0.2s ease;
+    }
+    </style>
+</body>
+</html>

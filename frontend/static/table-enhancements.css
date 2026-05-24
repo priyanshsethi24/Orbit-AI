@@ -1,0 +1,352 @@
+/* Enhanced Table Styles */
+.table-controls {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #e9ecef;
+}
+
+.search-container {
+    position: relative;
+}
+
+.search-container .search-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    pointer-events: none;
+}
+
+.search-container input {
+    padding-right: 35px;
+}
+
+.filter-controls select {
+    width: 100%;
+}
+
+.active-filters {
+    min-height: 20px;
+}
+
+.column-filter-container {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 15px;
+    margin-top: 10px;
+}
+
+.categorical-filter .filter-options {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    padding: 10px;
+    background: #fafafa;
+}
+
+.numeric-filter {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 6px;
+}
+
+.enhanced-table-wrapper {
+    position: relative;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.table-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    font-size: 14px;
+    color: #495057;
+}
+
+.table-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.enhanced-table {
+    margin-bottom: 0;
+}
+
+.enhanced-table th.sortable {
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    padding-right: 25px;
+}
+
+.enhanced-table th.sortable:hover {
+    background-color: #e9ecef;
+}
+
+.sort-icon {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: #6c757d;
+}
+
+.enhanced-table th.sortable:hover .sort-icon {
+    color: #495057;
+}
+
+.visualization-panel {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 500px;
+    max-height: 85vh;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    z-index: 1050;
+    overflow: hidden;
+    border: 1px solid #e9ecef;
+}
+
+.visualization-panel .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: 600;
+}
+
+.visualization-panel .panel-header h6 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.visualization-panel .panel-header button {
+    color: white;
+    border-color: rgba(255,255,255,0.3);
+}
+
+.visualization-panel .panel-header button:hover {
+    background-color: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.5);
+}
+
+.visualization-panel .panel-content {
+    padding: 20px;
+    max-height: calc(80vh - 70px);
+    overflow-y: auto;
+}
+
+.insights-summary {
+    margin-bottom: 20px;
+}
+
+.insights-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.insight-item {
+    padding: 8px 12px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    font-size: 14px;
+    border-left: 3px solid #667eea;
+}
+
+.chart-container {
+    margin: 20px 0;
+    background: #fafafa;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.data-stats {
+    margin-top: 20px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.stat-item {
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border-left: 3px solid #28a745;
+    font-size: 13px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .visualization-panel {
+        position: fixed;
+        right: 10px;
+        left: 10px;
+        width: auto;
+        top: 10px;
+        transform: none;
+        max-height: calc(100vh - 20px);
+    }
+    
+    .table-controls .row > div {
+        margin-bottom: 10px;
+    }
+    
+    .table-info {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+    
+    .table-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+/* Animation for filter badges */
+.badge {
+    animation: fadeInScale 0.3s ease-out;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Enhanced table hover effects */
+.enhanced-table tbody tr:hover {
+    background-color: rgba(0,123,255,0.08);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: all 0.2s ease;
+}
+
+/* Loading states */
+.table-loading {
+    position: relative;
+}
+
+.table-loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+/* Custom scrollbar for visualization panel */
+.visualization-panel .panel-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.visualization-panel .panel-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.visualization-panel .panel-content::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.visualization-panel .panel-content::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Dashboard Layout */
+.dashboard-container {
+    margin: 20px 0;
+}
+
+.chart-grid {
+    display: grid;
+    gap: 15px;
+    padding: 10px;
+}
+
+.chart-grid.single-chart {
+    grid-template-columns: 1fr;
+}
+
+.chart-grid.two-charts {
+    grid-template-columns: 1fr 1fr;
+}
+
+.chart-grid.multi-charts {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.chart-grid.many-charts {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.chart-item {
+    background: white;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border: 1px solid #e9ecef;
+}
+
+.chart-header {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.chart-header h6 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #495057;
+}
+
+.chart-canvas-container {
+    height: 200px;
+    position: relative;
+}
+
+@media (max-width: 768px) {
+    .chart-grid.two-charts,
+    .chart-grid.multi-charts,
+    .chart-grid.many-charts {
+        grid-template-columns: 1fr;
+    }
+    
+    .chart-canvas-container {
+        height: 180px;
+    }
+}
